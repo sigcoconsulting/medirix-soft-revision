@@ -1,0 +1,30 @@
+-- Migracion 0040. Valor nuevo del enumerado estado_toma (Paso 15, modulo M10).
+--
+-- NOTA DE IMPLEMENTACION. 2026-11-18. Paso 15 (toma de inventario fisico, M10). Construida sobre la
+-- decision D1 de la orden de etapa, que es del PROPIETARIO: la toma tiene tres estados -abierta,
+-- cerrada y cancelada-, una toma abierta puede cancelarse con justificacion obligatoria y queda
+-- visible como cancelada, porque nada se borra (regla innegociable 5). Se deja anotada aqui de forma
+-- autosuficiente porque la conversacion que la origino se borra al cerrar el paso.
+--
+-- ESTA MIGRACION SOLO AGREGA UN VALOR Y NO LO USA, Y ESO ES DELIBERADO. Es la restriccion 7 del
+-- motor anotada en CLAUDE.md: PostgreSQL admite `alter type ... add value` dentro de una
+-- transaccion, pero PROHIBE usar el valor recien agregado en esa MISMA transaccion (error 55P02,
+-- "unsafe use of new value of enum type"). scripts/bd-migrar.mjs aplica cada migracion en su propia
+-- transaccion, de modo que el valor queda disponible para la migracion SIGUIENTE -la 0041, que lo
+-- nombra en una restriccion de verificacion- y para toda la capa de funciones, que se aplica despues
+-- de todas las migraciones. El precedente es la migracion 0033, que hizo lo mismo con dos valores de
+-- cuarentena.
+--
+-- `add value if not exists` hace la migracion idempotente: si el valor ya esta -por ejemplo porque
+-- una base se reconstruyo a medias- la orden no falla.
+--
+-- POR QUE NO SE AGREGA TAMBIEN UN VALOR 'abierta', Y QUE DIVERGENCIA DEJA ESO. El estado abierto YA
+-- EXISTE y se llama `en_conteo` desde la migracion 0002. La decision D1 nombra los tres estados como
+-- «abierta, cerrada y cancelada», que es el ciclo de vida; agregar un valor 'abierta' ademas de
+-- `en_conteo` dejaria DOS estados abiertos distintos en el mismo enumerado, que es precisamente la
+-- clase de ambiguedad que un enumerado existe para evitar: una funcion nueva podria mirar uno y no
+-- el otro. Se conserva `en_conteo`, que es ademas el rotulo que muestra la maqueta aprobada
+-- (diseno/maqueta/13_toma_inventario.html dibuja el chip «En conteo»). La divergencia entre el
+-- nombre del estado en la decision y el valor del enumerado queda anotada en la ficha del modulo.
+
+alter type estado_toma add value if not exists 'cancelada';

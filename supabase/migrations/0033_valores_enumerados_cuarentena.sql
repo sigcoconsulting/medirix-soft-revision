@@ -1,0 +1,42 @@
+-- Migracion 0033. Valores nuevos de dos enumerados del dominio (Paso 13, modulo M08).
+--
+-- NOTA DE IMPLEMENTACION. 2026-11-16. Paso 13 (traslados y cuarentena, M08). Propuesta por Claude
+-- sobre decisiones expresas del propietario tomadas al abrir el paso (D3 y D5 de la orden de etapa).
+-- Se deja anotada aqui de forma autosuficiente porque la conversacion que la origino se borra al
+-- cerrar el paso.
+--
+-- ESTA MIGRACION SOLO AGREGA VALORES Y NO LOS USA, Y ESO ES DELIBERADO. PostgreSQL permite agregar
+-- un valor a un enumerado existente dentro de una transaccion, pero PROHIBE usar ese valor nuevo en
+-- la misma transaccion que lo agrego (error 55P02, "unsafe use of new value of enum type").
+-- scripts/bd-migrar.mjs aplica cada migracion en su propia transaccion, de modo que el valor queda
+-- disponible para cualquier migracion POSTERIOR y para toda la capa de funciones, que se aplica
+-- despues de todas las migraciones. Por eso los dos valores nacen solos en este archivo: la columna,
+-- las vistas y las funciones que los usan llegan en la 0034, la 0035 y supabase/funciones.
+--
+-- "add value if not exists" hace la migracion idempotente: si el valor ya esta -por ejemplo porque
+-- una base se reconstruyo a medias- la orden no falla.
+--
+-- POR QUE 'devolucion' ES UN TIPO DE DOCUMENTO Y NO UN TRASLADO. La devolucion al proveedor saca
+-- existencia del almacen de cuarentena hacia FUERA de la institucion: no hay almacen de destino, hay
+-- un proveedor. Llamarla traslado obligaria a leer el almacen de destino nulo para distinguirla, es
+-- decir a deducir el tipo de documento de la ausencia de un dato, que es justo la clase de estado
+-- derivado implicito que este proyecto ha ido eliminando (asuntos P18 y P34). Con su propio valor de
+-- tipo, la cabecera lo DICE.
+--
+-- Y SU NUMERACION TAMBIEN ES PROPIA: la serie DV-AAAA-NNNNNN, no la del traslado. La maqueta aprobada
+-- diseno/maqueta/11_traslados.html dibuja la devolucion con el numero TR-2026-000049, pero eso es un
+-- ejemplo de maquetacion y no una decision de diseno. Como los consecutivos se llevan POR TIPO DE
+-- DOCUMENTO, reusar el contador del traslado obligaria a un caso especial dentro de
+-- siguiente_consecutivo -un tipo de documento que pide el numero de otro-, lo cual es peor que agregar
+-- una fila al censo de series. El detalle esta en supabase/funciones/0002_siguiente_consecutivo.sql.
+--
+-- POR QUE 'liberacion_cuarentena' ES UN TIPO DE SOLICITUD DE APROBACION. La liberacion de cuarentena
+-- exige la aprobacion del responsable tecnico "por el mismo mecanismo de la bandeja de pendientes"
+-- (docs/modulos/M08_traslados_cuarentena.md). Ese mecanismo es la tabla solicitud_aprobacion de la
+-- migracion 0008, que ya sostiene el tramite de dos pasos de bajas y ajustes. Se reutiliza con un
+-- tipo mas en lugar de construir una segunda tabla de pendientes: el nucleo queda generico por tipo
+-- de solicitud y el Paso 14 (bajas y ajustes) lo hereda sin duplicarlo.
+
+alter type tipo_documento add value if not exists 'devolucion';
+
+alter type tipo_solicitud_aprobacion add value if not exists 'liberacion_cuarentena';

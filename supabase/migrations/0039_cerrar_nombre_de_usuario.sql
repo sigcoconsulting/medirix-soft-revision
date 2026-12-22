@@ -1,0 +1,81 @@
+-- Migracion 0039. Cierra a la API la funcion nombre_de_usuario, que la migracion 0038 dejo abierta
+-- (Paso 14, modulo M09). Repara un defecto de la 0038 que detuvo una reconstruccion.
+--
+-- NOTA DE IMPLEMENTACION. 2026-11-18. Paso 14 (bajas y ajustes, M09). Correccion de un defecto mio,
+-- encontrado por el propietario al correr el cierre del paso.
+--
+-- =======================================================================================
+-- QUE PASO, CON PRECISION
+-- =======================================================================================
+-- La migracion 0038 crea public.nombre_de_usuario(uuid) y deja su apertura a la capa de funciones:
+-- el archivo supabase/funciones/9999 la concede a authenticated, y su encabezado lo explica. Eso es
+-- correcto para el estado FINAL de la base y es insuficiente para la fase de migraciones, por una
+-- razon de orden que la migracion 0029 ya habia dejado escrita y que yo no apliqué:
+--
+--   Toda funcion del esquema public NACE ABIERTA. PostgreSQL concede ejecucion al rol PUBLIC por
+--   omision y Supabase agrega la suya a anon y a authenticated. La ausencia de un grant no protege
+--   nada. Y scripts/bd-migrar.mjs corre el verificador de funciones abiertas AL TERMINAR DE MIGRAR,
+--   mucho antes de que la capa de funciones -y con ella el cierre de 9999- se aplique.
+--
+-- De modo que al aplicar la 0038 el verificador encontro, con razon, una funcion de public abierta a
+-- anon sin estar autorizada para ese alcance, y detuvo bd:migrar con codigo de salida distinto de
+-- cero.
+--
+-- EL DANO REAL NO FUE LA ADVERTENCIA, FUE LA CADENA. Sobre la base que ya tenia datos (corrida 1 del
+-- cierre) el aviso aparecio, bd:aplicar-seguridad cerro la funcion a continuacion y la corrida
+-- termino en verde: 155 de 155. Pero en la RECONSTRUCCION desde base vacia (corrida 2) bd:migrar se
+-- detuvo ANTES de la siembra, de modo que bd:reiniciar nunca llego a sembrar; y a partir de ahi todo
+-- lo demas cayo en cascada por falta de datos: la aplicacion de seguridad se nego por falta de la
+-- marca de siembra, bd:usuarios-dev fallo con 23503 porque el almacen 01 no existia, y las pruebas
+-- se negaron por falta de sello. Un solo grant olvidado dejo la base inservible a mitad de
+-- construccion. Es exactamente la clase de defecto que la corrida de reconstruccion existe para
+-- encontrar, y lo encontro.
+--
+-- =======================================================================================
+-- POR QUE ESTA MIGRACION EXISTE EN LUGAR DE CORREGIR LA 0038
+-- =======================================================================================
+-- Porque la 0038 YA ESTA APLICADA en la base de desarrollo, y una migracion aplicada es historia
+-- inmutable (restriccion 5 del motor en CLAUDE.md): corregir su texto no repararia ninguna base que
+-- la haya aplicado -bd:migrar la identifica por nombre de archivo y no la vuelve a ejecutar- y el
+-- detector de huellas del asunto P32 detendria la proxima corrida nombrando el archivo que cambio.
+-- Corregir el defecto de una migracion aplicada son siempre dos archivos, y aqui la 0038 se deja tal
+-- como esta: su defecto no es una afirmacion equivocada en un comentario, es un grant que falta, y
+-- este archivo lo pone. Sobre una base nueva la cadena 0038 + 0039 deja el mismo estado que habria
+-- dejado una 0038 bien escrita, y el verificador que corre al final de bd:migrar queda limpio en los
+-- dos escenarios: sobre la base que ya aplico la 0038 y sobre una reconstruccion desde cero.
+--
+-- =======================================================================================
+-- EL ESTADO QUE DEJA, Y POR QUE ES EXACTAMENTE EL AUTORIZADO
+-- =======================================================================================
+-- Se revoca de public, de anon y de authenticated, y se reabre SOLO a authenticated. Los tres
+-- revoke hacen falta y ninguno sobra: el de PUBLIC quita el grant implicito de PostgreSQL, del que
+-- anon y authenticated heredan, y los otros dos quitan los grants directos que agrega Supabase;
+-- revocar solo de PUBLIC dejaria vivos esos dos y la prohibicion no serviria de nada.
+--
+-- El alcance resultante -anon cerrado, authenticated abierto- es exactamente el que autoriza la
+-- lista blanca FUNCIONES_ABIERTAS_AUTORIZADAS de scripts/_verificar-cierre-funciones.mjs, y el mismo
+-- que repone supabase/funciones/9999 en cada reaplicacion de seguridad, porque su
+-- "revoke all on all functions in schema public" tambien alcanza a esta funcion. La repeticion es
+-- deliberada y es la de siempre (asunto P5): la migracion deja la base usable durante la fase de
+-- migraciones, y la capa reaplicable la deja usable despues de cada bd:aplicar-seguridad.
+--
+-- Se abre a authenticated porque la vista vw_solicitud_aprobacion (migracion 0038) es
+-- security_invoker: la funcion se ejecuta con la identidad de quien consulta la vista, de modo que
+-- si quedara cerrada la bandeja de aprobaciones fallaria entera al leerse. Devuelve unicamente el
+-- nombre para mostrar de un usuario, y el encabezado de la 0038 explica por que esa via estrecha se
+-- prefirio a ampliar la politica de la tabla usuario.
+--
+-- ES IDEMPOTENTE: revoke y grant dejan el mismo estado cuantas veces se ejecuten, y no fallan si el
+-- privilegio ya estaba (o ya no estaba). No necesita guarda de existencia. Lo que SI necesita es que
+-- la funcion exista, y existe: la crea la 0038, que es anterior.
+--
+-- NINGUNA OTRA FUNCION DE ESTE PASO ESTA EN LA MISMA SITUACION, y se comprobo archivo por archivo:
+-- las migraciones 0036 y 0037 no crean ninguna funcion, y la unica funcion nueva de la capa de
+-- funciones -public.consecutivo_solicitud_pendiente, en supabase/funciones/0001- no esta afectada,
+-- porque esa capa se aplica despues de todas las migraciones y termina con el cierre de 9999, que la
+-- deja cerrada. Desde hoy esa comprobacion no depende de que alguien se acuerde de hacerla: la hace
+-- el guardian estatico scripts/verificar-funciones-migraciones.mjs, que corre dentro de
+-- "npm run verificar" y tambien al inicio de bd:migrar, antes de tocar la base.
+
+revoke all on function public.nombre_de_usuario(uuid) from public, anon, authenticated;
+grant execute on function public.nombre_de_usuario(uuid) to authenticated;

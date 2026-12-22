@@ -1,0 +1,6 @@
+{
+  "_comentario": "Identificadores de proyecto de las bases de datos de desarrollo. Los scripts destructivos (bd:reiniciar, bd:usuarios-dev, bd:probar-sql, semilla y lectura automatica de credencial) se niegan a operar contra una base que no este en esta lista. No existe bandera que lo salte.",
+  "proyectos": [
+    "SU-REF-DE-PROYECTO"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "host": "aws-0-SU-REGION.pooler.supabase.com",
+  "puerto": 5432,
+  "usuario": "postgres.SU-REF-DE-PROYECTO",
+  "base": "postgres",
+  "ssl": true
+}
