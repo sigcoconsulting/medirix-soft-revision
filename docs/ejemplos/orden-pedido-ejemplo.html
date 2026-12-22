@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orden de pedido OP-2026-000091 — ejemplo impreso</title>
+    <style>
+      :root { --fuente: 'Inter', 'IBM Plex Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+/* Fuente Inter empaquetada localmente. No se carga desde ningun CDN ni Google Fonts:
+   la aplicacion no depende de ningun servicio externo distinto de la base de datos.
+
+   POR QUE font-display: swap Y NO block. 2026-11-02. Las cuatro caras estaban declaradas con
+   font-display: block, cuyo periodo de bloqueo pinta el texto de forma INVISIBLE mientras la
+   fuente llega. Eso mando al papel un acta de recepcion sin una sola palabra en negrita: los
+   documentos se componen ocultos y el navegador no pide sus fuentes hasta el instante de
+   imprimir, cuando ya no hay tiempo de descargarlas. Con swap, una cara que no haya llegado se
+   sustituye por la siguiente familia disponible y el papel conserva el texto. Perder fidelidad
+   tipografica es recuperable; perder palabras no lo es. La otra mitad de la correccion vive en
+   src/documentos/esperarFuentes.ts, que pide las caras antes de abrir el dialogo de impresion. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('file:///C:/Users/pedro/Documents/Medirix/MEDIRIX-Soft-Contexto-ClaudeCode-v2/src/estilos/fonts/inter-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('file:///C:/Users/pedro/Documents/Medirix/MEDIRIX-Soft-Contexto-ClaudeCode-v2/src/estilos/fonts/inter-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('file:///C:/Users/pedro/Documents/Medirix/MEDIRIX-Soft-Contexto-ClaudeCode-v2/src/estilos/fonts/inter-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('file:///C:/Users/pedro/Documents/Medirix/MEDIRIX-Soft-Contexto-ClaudeCode-v2/src/estilos/fonts/inter-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+      /* Fondo gris de "mesa" solo en pantalla, para encuadrar la hoja; al imprimir no sale. */
+      @media screen {
+        body { margin: 0; padding: 24px; background: #d9d9d9; }
+        .documento-impresion {
+          width: 216mm; min-height: 279mm; margin: 0 auto;
+          padding: 14mm;
+          background: #fff; box-sizing: border-box; box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+      }
+/* MEDIRIX Soft. Hoja de estilos de impresion.
+   Rige lo que el navegador manda al papel o al PDF cuando el usuario imprime. Materializa el
+   formato obligatorio de docs/07_documentos_impresos.md: una sola tinta negra, bordes de tabla
+   negros del grosor mas delgado, filas de datos sin relleno, relleno solo en el encabezado y en
+   escala de grises. No se usa ningun recurso externo ni CDN (CLAUDE.md, numeral 8).
+
+   En el Paso 6 todavia no existe ningun documento (llegan en el modulo de documentos impresos,
+   M17). Esta hoja se adelanta para fijar el formato y para que el catalogo de componentes pueda
+   demostrar en pantalla y en vista previa de impresion como sale una tabla impresa. Las
+   plantillas reales viviran en src/documentos/ y se marcaran con la clase .para-imprimir. */
+
+@media screen, print {
+  /* El armazon de la aplicacion y todo control interactivo no van al papel: solo el documento. */
+  .sidebar,
+  .topbar,
+  .page-act,
+  .pestanas-lista,
+  button,
+  .btn,
+  .no-imprimir {
+    display: none !important;
+  }
+
+  /* Fuerza una sola tinta negra sobre fondo blanco en todo el contenido imprimible. */
+  html,
+  body,
+  .app,
+  .main,
+  .content,
+  .para-imprimir,
+  .para-imprimir * {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  .content {
+    padding: 0 !important;
+  }
+
+  /* Region imprimible: tipografia unica, jerarquia solo por tamano y negrita. */
+  .para-imprimir {
+    font-family: var(--fuente);
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+
+  /* Tabla de documento: bordes negros delgados, filas de datos sin relleno, encabezado en gris.
+     print-color-adjust obliga al navegador a imprimir el gris del encabezado en lugar de
+     descartarlo al ahorrar tinta. */
+  .para-imprimir table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  .para-imprimir thead th {
+    background: #e2e2e2 !important;
+    color: #000 !important;
+    border: 0.5pt solid #000 !important;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 4px 6px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    /* 2026-11-02. Este white-space no es decorativo, DESHACE una herencia que arruinaba el papel.
+       La hoja de pantalla declara `thead th { ...; white-space: nowrap; }` con un selector de
+       elemento desnudo, de modo que alcanza a TODO th dentro de un thead del documento, incluido
+       el portal de impresion. Esta regla sobreescribia fondo, color, borde, grosor, versalitas,
+       espaciado y relleno, pero NO white-space, asi que el nowrap de pantalla sobrevivia al papel.
+       Y nowrap prohibe partir renglon de plano: vuelve inerte el `overflow-wrap: anywhere` que la
+       tabla de detalle del acta ya declaraba, porque no hay donde partir si no se admite partir.
+       Con `table-layout: fixed` el rotulo que no cabe no ensancha su columna: se desborda y se
+       imprime ENCIMA del vecino. En el acta de recepcion eso dejo diez de diecisiete encabezados
+       montados unos sobre otros -medido: "Cumple adm." pedia 52px en 29 disponibles- y en el papel
+       se leia "Presentacion comerciRalegistro sanitario". Se repone en normal para que el rotulo
+       se parta en varias lineas y la fila gane altura, que es la unica salida que no achica la
+       letra ni acorta el rotulo: el papel lo lee un auditor que no conoce el sistema.
+       Va en la regla general y no solo en el acta a proposito: la herencia es general, alcanza por
+       igual a la orden de pedido y alcanzaria al acta de entrega y a la hoja de conteo que faltan
+       por construir. Ver la lista de restricciones de documentos impresos en CLAUDE.md. */
+    white-space: normal;
+  }
+  .para-imprimir tbody td {
+    background: #fff !important;
+    border: 0.5pt solid #000 !important;
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+  /* Sin relleno alterno de filas: todas las filas de datos quedan en blanco. */
+  .para-imprimir tbody tr:nth-child(even) td {
+    background: #fff !important;
+  }
+
+  /* =========================================================================================
+     EL CIERRE DEL DOCUMENTO VIAJA JUNTO Y NO SE PARTE ENTRE HOJAS.
+     =========================================================================================
+     2026-11-21, Paso 16, condicion del propietario al aceptar que el acta de recepcion ocupe dos o
+     mas hojas. Cada documento tenia ya su recuadro de observaciones y su bloque de firmas marcados
+     como indivisibles POR SEPARADO, y eso no basta: dos bloques indivisibles pueden repartirse
+     entre dos hojas, con las observaciones al final de una y las firmas al principio de la
+     siguiente. El resultado es una hoja firmada que no dice que se observo, cuando las
+     observaciones son exactamente lo que el firmante esta avalando con su rubrica.
+     La regla es compartida por los cuatro documentos y la clase la pone cada plantilla alrededor de
+     su propio cierre, que no es el mismo en los cuatro: observaciones y firmas en las dos actas, la
+     constancia del cierre manual y la firma de quien autoriza en la orden de pedido, y las firmas
+     con el registro del sistema en la hoja de conteo, que no tiene observaciones porque el conteo
+     es ciego.
+     QUE OCURRE SI EL CONJUNTO NO CABE EN UNA HOJA: el navegador lo parte igual -break-inside no es
+     una prohibicion absoluta, es una preferencia que cede cuando no hay alternativa-, de modo que
+     el peor caso es el comportamiento anterior y nunca una hoja perdida. Medido en el acta de
+     veintiuna lineas del banco, donde el conjunto cabe entero en la ultima hoja. */
+  .para-imprimir .doc-conjunto-cierre {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Numeracion de pagina y pie sin linea separadora. El pie es siempre el ultimo elemento de los
+     cuatro documentos: break-after/page-break-after en avoid es una salvaguarda para que, si algo
+     en el contenido variable de una institucion dejara al pie justo en el borde de una hoja, el
+     navegador no fuerce un salto hacia una hoja siguiente vacia. NOTA DE IMPLEMENTACION, decision
+     de Claude sujeta a revision del propietario, 2026-11-25. */
+  .para-imprimir .doc-pie {
+    border: none !important;
+    font-size: 8pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* =========================================================================================
+     EL LOGOTIPO SE IMPRIME EN ESCALA DE GRISES. 2026-11-20, Paso 16, decision de Claude sujeta a
+     revision del propietario.
+     =========================================================================================
+     El formato es monocromatico por contrato: una sola tinta negra, sin color en ninguna parte
+     (docs/07 y decision D5 del Paso 16). Toda la hoja lo cumple porque el color se fuerza a negro
+     en la regla de arriba, pero esa regla alcanza al TEXTO y a los FONDOS, no a los pixeles de una
+     imagen: el logotipo lo carga la institucion desde la configuracion, puede ser un PNG a todo
+     color, y entraria al papel con su color intacto. Medido sobre el PDF con
+     scripts/inspeccionar-pdf-impresion.mjs, que lee los operadores de color y el espacio de color
+     de las imagenes incrustadas.
+     La correccion no puede ser pedirle a la institucion un logotipo en gris -el logotipo es suyo y
+     lo sube quien administra, no quien imprime-, de modo que el documento lo convierte el mismo.
+     Asi la monocromia no depende de que archivo se haya cargado. */
+  .para-imprimir .doc-logo {
+    filter: grayscale(1) !important;
+  }
+
+  /* El documento de la orden de pedido se monta por fuera del armazon (portal al body) y solo se
+     muestra al imprimir cuando se activa de forma explicita el modo de impresion de un documento
+     (clase imprimiendo-documento en el body). Asi la vista previa de impresion del catalogo, que no
+     activa ese modo, conserva su comportamiento.
+
+     PRIMERA PAGINA EN BLANCO (corregido). Antes se ocultaba solo .app, pero su contenedor raiz
+     (#raiz) seguia en el flujo como una caja vacia asignada a la pagina por omision; al venir ANTES
+     del documento -que lleva una pagina con nombre (@page orden)- el navegador paginaba esa caja
+     vacia como una primera hoja en blanco y empujaba la orden a la segunda. Para evitarlo se oculta
+     por completo todo hijo directo del body que no sea el contenedor del documento, y el propio
+     contenedor se vuelve display:contents para no generar el una caja intermedia. Asi la primera y
+     unica caja impresa es el documento, que arranca directamente en la primera hoja. El arreglo vive
+     en esta capa compartida, de modo que todo documento montado con el mismo patron de portal
+     (el acta de recepcion del M05, cuando se construya) hereda la correccion. */
+  body.imprimiendo-documento > :not(.documento-impresion) {
+    display: none !important;
+  }
+  /* NOTA DE IMPLEMENTACION, decision de Claude sujeta a revision del propietario, 2026-11-25.
+     Aqui habia `display: contents` en el contenedor del portal. Se cambia a `display: block` con
+     margen y relleno en cero: un bloque normal sin ningun hermano visible antes (todo lo demas ya
+     queda en display:none por la regla de arriba) no introduce ninguna caja previa ni deberia
+     introducir ninguna posterior, y es la hipotesis de trabajo para la segunda hoja en blanco que
+     el propietario reporto en los cuatro documentos, siempre en carta vertical por omision. NO SE
+     HA CONFIRMADO REIMPRIMIENDO: solo el propietario puede hacerlo. Si la hoja de mas persiste tras
+     esta correccion, el origen no es este contenedor y hay que seguir buscando. */
+  body.imprimiendo-documento .documento-impresion {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  /* =========================================================================================
+     UN SOLO CONTEXTO DE PAGINA MIENTRAS SE IMPRIME UN DOCUMENTO.
+     =========================================================================================
+     NOTA DE IMPLEMENTACION, decision de Claude a partir del diagnostico del propietario, sujeta a
+     su revision, 2026-11-25, Paso 17A. NO CONFIRMADA REIMPRIMIENDO: lo exige la restriccion 6 y la
+     8 de documentos impresos de CLAUDE.md y solo el propietario puede imprimir.
+     EL DATO QUE ORIENTA LA CAUSA lo aporto el propietario al reimprimir desde la aplicacion los
+     tres documentos con la correccion anterior ya aplicada: la segunda hoja en blanco PERSISTE y
+     sale SIEMPRE EN CARTA VERTICAL -el papel por omision-, incluso en el acta de recepcion, que es
+     carta horizontal, y en el acta de entrega, que es media carta. Una hoja con un papel que
+     ningun documento declara no puede pertenecer al contexto de pagina del documento: pertenece al
+     contexto POR OMISION. De modo que ni la caja de pagina ni la altura de pantalla ni el
+     contenedor del portal explican esta hoja; lo que la explica es que habia DOS contextos.
+     POR QUE HABIA DOS. `html`, `body` y el contenedor del portal no declaraban pagina alguna y
+     pertenecian a la pagina por omision; el documento declaraba la suya con nombre. Un cambio del
+     valor de `page` entre una caja y su descendiente genera un salto de pagina forzado, y lo que
+     quede del lado por omision se pagina con el papel por omision, sin tinta.
+     LA CORRECCION ELIMINA EL CAMBIO, NO LO COMPENSA. Quien dispara la impresion pone en el elemento
+     raiz el atributo `data-papel` con el nombre de la pagina del documento en curso -lo hace
+     src/documentos/modoImpresion.ts, en un solo sitio para los cuatro disparadores- y estas reglas
+     asignan ESA pagina a `html`, a `body` y al contenedor. `page` se hereda, de modo que con el
+     atributo en la raiz no queda ninguna caja del arbol en el contexto por omision.
+     POR QUE UN ATRIBUTO Y NO `:has()`. El Paso 16 intento deducir el documento en curso de la clase
+     del documento montado con cuatro pares de selectores `:has()`, y esos pares se retiraron porque
+     la medicion en PDF del caso minimo los desmintio. Aqui el dato no se deduce: lo declara quien
+     imprime, que es el unico que lo sabe, y se retira al terminar. Ademas es observable desde una
+     prueba de interfaz, que no puede medir una hoja pero si leer un atributo.
+     SI LA HOJA DE MAS PERSISTIERA TRAS ESTO, el origen no es el contexto de pagina y hay que seguir
+     buscando; queda dicho aqui para que nadie lea esta explicacion como demostrada.
+     ========================================================================================= */
+  html[data-papel='orden'],
+  html[data-papel='orden'] body,
+  html[data-papel='orden'] body > .documento-impresion {
+    page: orden;
+  }
+  html[data-papel='acta'],
+  html[data-papel='acta'] body,
+  html[data-papel='acta'] body > .documento-impresion {
+    page: acta;
+  }
+  html[data-papel='entrega'],
+  html[data-papel='entrega'] body,
+  html[data-papel='entrega'] body > .documento-impresion {
+    page: entrega;
+  }
+  html[data-papel='conteo'],
+  html[data-papel='conteo'] body,
+  html[data-papel='conteo'] body > .documento-impresion {
+    page: conteo;
+  }
+
+  /* =========================================================================================
+     LA ALTURA DE PANTALLA NO LLEGA AL PAPEL. ESTA ES LA CAUSA DEMOSTRADA DE LA HOJA FINAL EN
+     BLANCO, Y ES LA TERCERA EXPLICACION: LAS DOS ANTERIORES ERAN FALSAS.
+     =========================================================================================
+     2026-11-20. `src/estilos/tailwind.css` declara, en su capa base y FUERA de toda consulta de
+     medio, `html, body { height: 100% }`. Es una regla de pantalla -sirve para que el armazon de la
+     aplicacion ocupe la ventana- y al no estar acotada a `screen` llega intacta al papel. En papel,
+     el 100% de html se resuelve contra el area de la pagina, de modo que html y body miden
+     exactamente una pagina cada uno; medido, eso produce SIEMPRE una hoja de mas, sin tinta.
+     COMO SE MIDIO, imprimiendo a PDF de verdad con Chrome y contando las paginas del archivo, que es
+     la unica forma de zanjarlo: un caso minimo con `html, body { height: 100% }` y una linea de
+     contenido da DOS paginas; el mismo caso sin esa regla da UNA; el mismo caso con la regla pero
+     anulada en `@media print` da UNA. Y -esto es lo que descarta la explicacion anterior- el caso con
+     la regla y SIN ninguna pagina con nombre da DOS igual, de modo que la pagina con nombre no tiene
+     nada que ver.
+     LAS DOS EXPLICACIONES ANTERIORES, Y POR QUE SE EQUIVOCARON LAS DOS. La primera fue que la caja de
+     pagina del acta de entrega excedia el papel en 0.3 mm; la reimpresion la desmintio, porque con la
+     medida corregida la hoja en blanco seguia ahi. La segunda fue que habia dos contextos de pagina
+     en el mismo flujo -html y body en la pagina por omision y el documento en la suya- y se
+     "corrigio" declarando la pagina con nombre tambien en html y en body con cuatro pares de
+     selectores `:has()`; la medicion en PDF los desmintio tambien: con la regla de altura presente,
+     los pares no quitan la hoja, y sin ella no hacen falta. Esos cuatro pares se RETIRARON, porque
+     dejarlos seria conservar la maquinaria de una teoria falsa.
+     LAS DOS PRIMERAS EXPLICACIONES ERAN COHERENTES CON EL SINTOMA Y NINGUNA ERA LA CAUSA. De ahi la
+     leccion que quedo escrita en CLAUDE.md: un diagnostico de impresion se confirma reimprimiendo y
+     contando las paginas del archivo, nunca por coherencia con lo observado.
+     LO QUE FALTA, DICHO DE FRENTE: esta correccion no se ha confirmado reimprimiendo el acta ni la
+     hoja de conteo REALES desde la aplicacion. Lo medido es el caso minimo y la reproduccion del
+     arbol. Queda como pendiente a verificar al inicio del paso siguiente, antes de escribir codigo.
+     LA REGLA SE ANULA AQUI Y NO SE BORRA DE tailwind.css, porque en pantalla hace falta. Lo vigila el
+     guardian scripts/verificar-tamano-pagina-impresion.mjs, con control positivo. */
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  /* Pagina con nombre para la orden: tamano carta vertical (docs/07). Se declara con nombre y se
+     asigna solo a .doc-orden para no imponer esta orientacion a otros documentos; cada uno de los
+     cuatro documentos tiene la suya, mas abajo. */
+  /* =========================================================================================
+     NUMERACION DE PAGINA. «Pagina X de Y», MEDIDA EN CHROME ANTES DE ESCRIBIRLA.
+     =========================================================================================
+     2026-11-20, Paso 16. docs/07 exige numeracion en el pie, sin linea separadora, en los tres
+     documentos que pueden ocupar varias hojas: la orden de pedido, el acta de recepcion y la hoja
+     de conteo. El acta de entrega NO se numera, por la decision ratificada en el Paso 12: es una
+     sola media carta.
+     POR QUE UNA CAJA DE MARGEN Y NO UN ELEMENTO DEL DOCUMENTO. Los contadores `page` y `pages`
+     SOLO existen dentro de una regla @page. Un elemento del flujo no los puede leer, ni siquiera
+     fijo en la hoja. Se midio, imprimiendo a PDF con Chrome y leyendo el texto de cada hoja con
+     scripts/inspeccionar-pdf-impresion.mjs, un caso de cinco hojas con tres candidatos a la vez:
+       - caja de margen @bottom-right con counter(page) y counter(pages): imprimio «1 de 5», «2 de
+         5» ... «5 de 5». CORRECTO en las cinco hojas.
+       - elemento `position: fixed` con los mismos contadores en su `content`: imprimio «0 de 0» en
+         las cinco. Se repite en todas las hojas, pero los contadores valen cero fuera de @page.
+       - elemento `position: fixed` con texto fijo: se repite en todas las hojas, como el anterior.
+     De modo que hay un solo mecanismo que funciona y es el que exige el formato. Esto responde a la
+     decision D3 del Paso 16, que ordenaba no simular la numeracion si no habia mecanismo confiable:
+     lo hay, y esta medido.
+     LA FAMILIA SE NOMBRA Y NO SE TOMA DEL TOKEN, a proposito. Una caja de margen no es un elemento
+     del arbol, y si `var(--fuente)` no se sustituyera, la declaracion ENTERA se descartaria -asi
+     funciona la sustitucion de variables en CSS- y el numero de pagina saldria en la familia por
+     omision del navegador, es decir en una segunda tipografia, rompiendo la regla de una sola
+     familia (docs/07 y D5). Nombrar Inter hace el resultado deterministico. La cara es la misma que
+     declara src/estilos/fuentes.css desde archivos locales, sin ningun CDN (CLAUDE.md numeral 8).
+     EL CONTENIDO DE ESTAS CAJAS LO PISA CADA DOCUMENTO PARA AGREGAR SU IDENTIFICADOR. 2026-11-21,
+     condicion del propietario: cada hoja lleva el consecutivo del documento junto a «Pagina X de
+     Y», para que una hoja de firmas que se desprenda del juego se pueda devolver a su expediente.
+     Una caja de margen no es un elemento del arbol y no puede leer nada del contenido, de modo que
+     la unica via es generar la regla @page con el consecutivo dentro en el momento de componer el
+     documento: lo hace src/documentos/NumeracionPagina.tsx, que declara SOLO `content`. El tamano,
+     la familia, el color y el margen siguen siendo los de aqui y se aplican por cascada de
+     propiedades, que es la razon por la que no se repiten alla.
+     LA FRANJA DEL NAVEGADOR ES OTRA COSA Y NO SE PUEDE QUITAR DESDE AQUI. Chrome agrega, si el
+     usuario lo deja marcado, su propio encabezado y pie con fecha, direccion y numero de hoja. Eso
+     es del navegador, no del documento: docs/07 instruye desmarcar «Encabezados y pies de pagina»
+     al imprimir. La numeracion de estas cajas es la del documento y sale siempre, marcado o no.
+     ========================================================================================= */
+  @page orden {
+    size: letter portrait;
+    margin: 14mm;
+    @bottom-right {
+      content: 'Página ' counter(page) ' de ' counter(pages);
+      font-family: Inter, sans-serif;
+      font-size: 8pt;
+      color: #000;
+      margin-bottom: 4mm;
+    }
+  }
+  .doc-orden {
+    page: orden;
+    /* El documento no puede exceder el ancho de la caja de contenido de la hoja. Faltaba aqui lo
+       que .doc-acta y .doc-entrega ya declaran: con box-sizing por omision (content-box), el
+       relleno y el borde de la tabla de detalle se SUMAN al 100% de ancho en lugar de descontarse
+       de el, y la tabla desborda el margen derecho sin que se vea su borde. NOTA DE IMPLEMENTACION,
+       decision de Claude sujeta a revision del propietario, 2026-11-25. */
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+  .doc-orden * {
+    box-sizing: border-box;
+  }
+
+  /* Encabezado del documento: institucion a la izquierda, datos del documento a la derecha.
+     SIN LINEA BAJO EL ENCABEZADO. 2026-11-20, Paso 16: aqui habia un `border-bottom` que dibujaba
+     una raya horizontal bajo el encabezado de la orden de pedido, y docs/07 la prohibe de forma
+     expresa -«sin lineas divisorias ni reglas en encabezado y pie»-, igual que la decision D5 de
+     este paso. Los otros tres documentos no la llevaban; era una divergencia de la orden sola, y la
+     encontro la auditoria de impresion del paso. La separacion visual la da el margen inferior, que
+     se conserva y se aumenta para que el encabezado no quede pegado al cuerpo sin la raya.
+     NO SE PUEDE DEMOSTRAR EN EL PDF con las herramientas que tenemos: el inspector lee texto y
+     operadores de color, no trazos. Se vigila leyendo esta hoja, y se revisa a ojo en el papel. */
+  .doc-orden .doc-cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 0;
+    margin-bottom: 14px;
+  }
+  .doc-orden .doc-cab-inst {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .doc-orden .doc-logo {
+    max-height: 56px;
+    max-width: 160px;
+  }
+  .doc-orden .doc-razon {
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .doc-orden .doc-dato {
+    font-size: 8.5pt;
+  }
+  .doc-orden .doc-cab-doc {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .doc-orden .doc-titulo {
+    font-size: 13pt;
+    font-weight: 700;
+  }
+  .doc-orden .doc-consec {
+    font-size: 11pt;
+    font-weight: 700;
+  }
+
+  /* =========================================================================================
+     LA FILA DE ENCABEZADOS DE LA ORDEN SE REPITE EN CADA HOJA, Y EL TOTAL NO.
+     =========================================================================================
+     2026-11-21, Paso 16, condicion del propietario extendida a la orden de pedido. Una orden de
+     muchas lineas ocupa varias hojas, y una hoja de cantidades sin rotulos de columna no le sirve
+     al proveedor que la recibe. La declaracion `table-header-group` es la que hace que el navegador
+     repita el thead al paginar; el acta de recepcion, el acta de entrega y la hoja de conteo ya la
+     llevaban y esta tabla era la unica de las cuatro sin ella.
+     EL TOTAL SE DECLARA table-row-group A PROPOSITO, y esto es lo contrario de lo anterior. Un
+     `tfoot` se repite al pie de CADA hoja por omision, de modo que el «Total de unidades
+     solicitadas» -que es el total de la orden ENTERA- saldria impreso en todas, invitando a leerlo
+     como el total de cada hoja. Con `table-row-group` el tfoot se comporta como una fila mas del
+     cuerpo y se imprime una sola vez, al final, que es donde un total pertenece.
+     NOTA DE IMPLEMENTACION: decision de Claude sujeta a revision del propietario. */
+  /* EL BORDE DERECHO DE LA TABLA DE DETALLE DEBE QUEDAR DENTRO DEL AREA IMPRIMIBLE.
+     NOTA DE IMPLEMENTACION, decision de Claude sujeta a revision del propietario, 2026-11-25,
+     Paso 17A. El propietario reimprimio y la tabla de la orden SIGUE sin su borde derecho, de modo
+     que acotar `.doc-orden` con box-sizing y 100% -lo que hizo el Paso 16- no basta: el ancho que
+     faltaba descontar no es el del documento, es el de la TABLA. Con `border-collapse: collapse`
+     los bordes se dibujan centrados sobre la linea de la rejilla, de modo que la mitad del borde de
+     la columna del extremo cae FUERA de la caja de la tabla; si la tabla mide el 100% del area de
+     contenido, esa mitad cae en el margen de la hoja y el navegador la recorta. Se descuenta 1pt,
+     que es el borde de 0.5pt de cada extremo: imperceptible en el papel y suficiente para que el
+     trazo quede dentro. `box-sizing: border-box` se declara aqui tambien para que el calculo no
+     dependa de la regla del documento. NO SE PUEDE DEMOSTRAR CON UNA PRUEBA: jsdom no calcula
+     cajas; se revisa a ojo en el papel (restriccion 5 de documentos impresos). */
+  .doc-orden .doc-tabla {
+    box-sizing: border-box;
+    width: calc(100% - 1pt);
+  }
+  .doc-orden .doc-tabla thead {
+    display: table-header-group;
+  }
+  .doc-orden .doc-tabla tfoot {
+    display: table-row-group;
+  }
+  .doc-orden .doc-tabla tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Bloque del proveedor: pares etiqueta/valor en dos columnas. */
+  .doc-orden .doc-seccion-tit {
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .doc-orden .doc-prov {
+    margin-bottom: 14px;
+  }
+  .doc-orden .doc-prov-rejilla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 20px;
+  }
+  .doc-orden .doc-etq {
+    display: block;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .doc-orden .doc-val {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  /* Bloque de cierre manual: constancia impresa del cierre de una orden con saldo pendiente
+     (regla R14). Recuadro sobrio, una sola tinta negra, sin relleno de color; solo un borde
+     delgado que lo separa visualmente del resto del documento. */
+  .doc-orden .doc-cierre {
+    margin-top: 14px;
+    border: 0.5pt solid #000;
+    padding: 8px 10px;
+    /* CIERRE DE P20, 2026-11-20, Paso 16. La justificacion del cierre manual es texto libre que
+       escribe un operario, y puede traer una cadena larga SIN ESPACIOS: el numero de un oficio, un
+       correo, una referencia pegada de otro sistema. Sin esto, esa cadena no tiene donde partir,
+       desborda el recuadro y se imprime por encima del borde o se pierde en el margen derecho.
+       `anywhere` autoriza partir dentro de la palabra, que aqui es lo correcto y no lo es en una
+       columna estrecha: este recuadro ocupa el ancho completo de la hoja, de modo que una palabra
+       ordinaria nunca se parte -siempre encuentra antes una frontera de palabra- y solo se parte la
+       cadena que de otro modo se perderia. Es la distincion de la restriccion 7 de documentos
+       impresos de CLAUDE.md: el riesgo de `anywhere` esta en las columnas angostas, no aqui.
+       `min-width: 0` acompana para que el recuadro pueda encogerse si algun dia vive dentro de un
+       contenedor flexible, donde un hijo se niega por omision a bajar de su ancho de contenido. */
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  /* Firma de quien autoriza: una linea y el nombre debajo. */
+  .doc-orden .doc-firma {
+    margin-top: 34px;
+    width: 50%;
+  }
+  .doc-orden .doc-firma-linea {
+    border-top: 0.5pt solid #000;
+    margin-bottom: 4px;
+  }
+
+  /* Pie del documento con la razon social y la naturaleza del documento, a lado y lado. */
+  .doc-orden .doc-pie {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+
+  /* =========================================================================================
+     ACTA DE RECEPCION TECNICA Y ADMINISTRATIVA (M05)
+     Pagina con nombre propia: tamano CARTA HORIZONTAL (docs/07). La orientacion se declara aqui
+     y se asigna solo a .doc-acta, de modo que no afecta a la orden de pedido, que es vertical.
+     Las diecinueve columnas del detalle no caben de otro modo en una hoja carta.
+     Margenes mas estrechos que los de la orden por la misma razon.
+
+     RITMO VERTICAL AJUSTADO. 2026-11-02. Un acta de siete lineas se partia en dos hojas: el
+     bloque de firmas y el registro del sistema se iban solos a la segunda. No habia ninguna
+     orden de salto de pagina; lo que ocurria es que la suma de las alturas excedia la caja de
+     contenido de la hoja por un margen estrecho, y como el bloque de firmas no se puede partir
+     -break-inside: avoid, porque un recuadro de firma cortado a la mitad no sirve para rubricar-
+     el navegador lo mandaba entero a la hoja siguiente y arrastraba lo que venia detras. Por eso
+     parecia que sobraba hoja: lo que sobraba era menos de lo que ocupa el bloque indivisible.
+     La correccion recorta las separaciones y los rellenos de los bloques de cierre, que estaban
+     holgados, y NO toca el espacio en blanco sobre la linea de firma -los 32 px de margen que hoy
+     lleva .doc-fz-rol-, que es donde se rubrica a mano y es requisito del formato.
+
+     CUANTAS LINEAS CABEN EN UNA HOJA, MEDIDO EN EL PASO 16. Hasta el Paso 15 este comentario decia
+     que un acta de siete lineas «cabe completa», y con diecisiete columnas era cierto. Con las
+     DIECINUEVE que exige docs/07 ya no lo es, y conviene que quede el numero en lugar de la
+     impresion: medido en el navegador al ancho real de impresion, el acta sin tabla ocupa unos
+     477 px -encabezado, metadatos, titulo de seccion, convencion, observaciones, firmas, registro y
+     pie- y la caja de contenido de la carta horizontal con margenes de 10 mm ofrece 740 px, de modo
+     que a la tabla le quedan unos 263 px: el encabezado pide 30 y cada linea unos 45. SALEN CINCO
+     LINEAS EN UNA HOJA; de seis en adelante el acta pasa a dos. El acta de siete lineas del banco de
+     impresion sale en dos paginas, y la segunda lleva las firmas, el registro y el pie.
+     NO SE FORZO A UNA HOJA, y es deliberado: el faltante son 131 px y lo unico que los daria es
+     recortar el espacio de la rubrica, que el Paso 10 prohibe tocar. Dos hojas para un acta larga es
+     el comportamiento correcto, y es la razon por la que este documento numera sus paginas.
+     ========================================================================================= */
+  @page acta {
+    size: letter landscape;
+    margin: 10mm;
+    /* Numeracion de pagina. El porque del mecanismo esta junto a @page orden. */
+    @bottom-right {
+      content: 'Página ' counter(page) ' de ' counter(pages);
+      font-family: Inter, sans-serif;
+      font-size: 7.5pt;
+      color: #000;
+      margin-bottom: 2.5mm;
+    }
+  }
+  .doc-acta {
+    page: acta;
+    font-size: 9pt;
+    /* El documento no puede exceder el ancho de la caja de contenido de la hoja. Se declara de
+       forma explicita, con el borde incluido en la medida, porque un solo bloque mas ancho que
+       la hoja hace que el navegador recorte por el margen derecho en lugar de reducir: lo que
+       sobra no se ve y el papel archivado pierde texto. */
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+  .doc-acta * {
+    box-sizing: border-box;
+  }
+
+  /* Encabezado: logotipo, titulo e identificacion a la izquierda, datos del acta a la derecha.
+     SIN linea divisoria: docs/07 prohibe reglas horizontales en encabezado y pie. */
+  .doc-acta .doc-cab {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 9px;
+  }
+  .doc-acta .doc-logo {
+    max-height: 52px;
+    max-width: 140px;
+  }
+  .doc-acta .doc-titulo {
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .doc-acta .doc-razon {
+    font-size: 9.5pt;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .doc-acta .doc-dato {
+    font-size: 8pt;
+    margin-top: 2px;
+  }
+  .doc-acta .doc-cab-rt {
+    margin-left: auto;
+    text-align: right;
+    font-size: 8pt;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+  .doc-acta .doc-cab-rt b {
+    font-size: 10pt;
+  }
+
+  /* Bloque de metadatos: pares etiqueta/valor en tres parejas por fila. La etiqueta lleva el
+     unico relleno permitido fuera del encabezado de tabla, en escala de grises. */
+  .doc-acta .doc-meta {
+    font-size: 8pt;
+    margin-bottom: 8px;
+  }
+  .doc-acta .doc-meta td {
+    border: 0.5pt solid #000 !important;
+    padding: 2px 5px;
+    vertical-align: middle;
+  }
+  /* SIN RELLENO EN LAS ETIQUETAS DE METADATOS. 2026-11-20, Paso 16. Aqui habia un relleno gris
+     (#f2f2f2) en la celda de etiqueta, y el comentario que lo acompanaba lo llamaba «el unico
+     relleno permitido fuera del encabezado de tabla». Esa afirmacion no es cierta: docs/07 y la
+     decision D5 dicen que las filas de datos van SIN relleno y que el relleno existe UNICAMENTE en
+     la fila de encabezado. Lo encontro la auditoria de impresion del paso, y la regla gana: se
+     retira. La etiqueta se sigue distinguiendo del dato por su negrita y por su ancho fijo, que es
+     jerarquia por peso tipografico, que es justo lo que el formato admite. El mismo retiro se hizo
+     en el acta de entrega, que lo tenia copiado. */
+  .doc-acta .doc-meta td.l {
+    font-weight: 700;
+    width: 98px;
+  }
+
+  .doc-acta .doc-sec {
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 8px 0 4px;
+  }
+
+  /* Tabla de detalle. Tipografia menor que la del resto porque son diecinueve columnas; los
+     bordes y el gris del encabezado los hereda de la regla general .para-imprimir table.
+
+     ANCHO FIJO, NO AUTOMATICO. table-layout: fixed obliga al navegador a repartir el ancho segun
+     los porcentajes del colgroup de la plantilla, que suman 100, y a NO consultar el contenido
+     para ensancharse. Con el algoritmo automatico anterior, la suma de los anchos minimos de
+     contenido de diecinueve columnas superaba el area imprimible de la carta horizontal y la
+     tabla desbordaba: la ultima columna, Observaciones, salia cortada en el margen derecho.
+     overflow-wrap: anywhere completa la garantia: un dato de una sola palabra larga -el numero de
+     un registro sanitario, por ejemplo- se parte dentro de su celda en lugar de empujar la
+     columna. La tabla gana altura, que es recuperable, en vez de perder texto, que no lo es. */
+  .doc-acta .doc-detalle {
+    font-size: 7pt;
+    table-layout: fixed;
+    width: 100%;
+  }
+  /* =========================================================================================
+     CIERRE DE P26. LOS ROTULOS DEL ENCABEZADO NO SE PARTEN A MITAD DE PALABRA.
+     =========================================================================================
+     2026-11-20, Paso 16. Hasta aqui el encabezado heredaba `overflow-wrap: anywhere`, y con el los
+     rotulos salian partidos dentro de la palabra: en el papel se leia «F. fabricaci / on» y «F.
+     vencimien / to». Es el defecto que la restriccion 7 de documentos impresos describe, y su
+     correccion son DOS COSAS A LA VEZ, ninguna suficiente sola:
+       1. PROHIBIR LA PARTICION A MITAD DE PALABRA aqui, con `overflow-wrap: normal`, de modo que el
+          rotulo solo pueda partirse en la frontera entre «F.» y «fabricación».
+       2. DAR ANCHO SUFICIENTE para que la palabra mas larga de cada rotulo quepa entera en su
+          columna. Eso NO se arregla en esta hoja: vive en el `colgroup` de la plantilla, porque con
+          `table-layout: fixed` el ancho es de la COLUMNA y no del encabezado. Esta en
+          src/documentos/ActaRecepcionImpresa.tsx, con la medicion que lo sustenta.
+     Prohibir sin ensanchar cambia un defecto por otro peor: la palabra que no cabe desborda y se
+     imprime ENCIMA de la columna vecina (restriccion 4). Por eso las dos juntas.
+     EL CUERPO CONSERVA `anywhere`, y la diferencia es deliberada: un dato del cuerpo puede ser una
+     sola palabra larguisima sin ninguna frontera donde partir -el numero de un registro sanitario,
+     un codigo de lote- y para ese dato la unica alternativa a partirlo es perderlo. Un rotulo, en
+     cambio, lo escribimos nosotros y siempre tiene frontera. */
+  .doc-acta .doc-detalle thead th {
+    font-size: 6.4pt;
+    padding: 3px 3px;
+    text-align: left;
+    overflow-wrap: normal;
+  }
+  .doc-acta .doc-detalle tbody td {
+    padding: 3px 3px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+  /* Una fecha NUNCA se parte: «30/06/2028» repartido en dos renglones como «30/06/20» y «28» es un
+     dato ilegible, no un renglon de mas. Es la misma correccion que la hoja de conteo ya aplica a
+     su columna de vencimiento. Su columna lleva ancho suficiente en el colgroup de la plantilla. */
+  .doc-acta .doc-detalle tbody td.doc-fecha {
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  /* Columna Est. reg.: sus valores -Vigente, Vencido, N/A RS, N/A- son una sola palabra sin
+     frontera donde partir, y `anywhere` los partia a mitad («Vigen» / «te»). Misma correccion que
+     doc-fecha, por la misma razon (restriccion 7 de documentos impresos). El ancho de la columna
+     se amplio en el colgroup de la plantilla para que "Vigente" y "Vencido" quepan enteros; se
+     tomo de Observaciones, que tiene de sobra. NOTA DE IMPLEMENTACION, decision de Claude sujeta a
+     revision del propietario, 2026-11-25. */
+  .doc-acta .doc-detalle tbody td.doc-estreg {
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  /* Casilla en blanco para diligenciar a mano: las columnas de temperatura y hora de un producto
+     refrigerado o congelado (decision D2 del Paso 16). El sistema no captura esos datos -la cadena
+     de frio sigue diferida- y es quien recibe el que anota la lectura y la hora sobre el papel. La
+     casilla se deja vacia a proposito y con alto suficiente para escribir a lapiz; no lleva raya ni
+     punteado, que un auditor podria confundir con un dato tachado. */
+  .doc-acta .doc-detalle tbody td.doc-casilla {
+    height: 7mm;
+  }
+  .doc-acta .doc-detalle td.n,
+  .doc-acta .doc-detalle th.n {
+    text-align: right;
+  }
+  .doc-acta .doc-detalle td.c,
+  .doc-acta .doc-detalle th.c {
+    text-align: center;
+  }
+  /* El encabezado se repite en cada hoja cuando el detalle desborda la primera, y ninguna fila
+     se parte entre dos hojas: un lote cortado a la mitad es ilegible para el auditor. */
+  .doc-acta .doc-detalle thead {
+    display: table-header-group;
+  }
+  .doc-acta .doc-detalle tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .doc-acta .doc-nota {
+    font-size: 7.6pt;
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+
+  /* Recuadro de observaciones de la recepcion: faltantes y lineas no conformes. */
+  .doc-acta .doc-obs {
+    border: 0.5pt solid #000;
+    padding: 5px 8px;
+    font-size: 8pt;
+    margin-top: 7px;
+    line-height: 1.45;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Bloques de firma fisica, uno por responsable, repartidos a lo ancho. El espacio en blanco
+     sobre la linea es donde se rubrica a mano; no se reduce. El bloque no se parte entre hojas.
+
+     POR QUE min-width: 0 EN CADA RECUADRO. Un elemento flexible no se encoge por debajo del
+     ancho minimo de su contenido mientras conserve el min-width automatico. El titulo del tercer
+     bloque -"Recepcion tecnica, tecnologia biomedica"- fijaba por si solo un minimo que, sumado
+     a los otros dos y a las separaciones, empujaba el tercer recuadro fuera del margen derecho y
+     lo dejaba recortado en el papel. Con min-width: 0 los tres recuadros se reparten a partes
+     iguales el ancho disponible y el titulo pasa a dos lineas, que es lo correcto: el recuadro
+     crece hacia abajo, donde hay hoja, no hacia la derecha, donde no hay. */
+  .doc-acta .doc-firmas {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-acta .doc-fz {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 0.5pt solid #000;
+    padding: 7px;
+    overflow-wrap: anywhere;
+  }
+  .doc-acta .doc-fz-t {
+    font-size: 7.6pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  /* Rol de quien debe firmar el bloque (decision D1). Va bajo el titulo del acto y ABSORBE el
+     espacio en blanco de la rubrica: el margen de 32 px que antes llevaba el titulo se traslada
+     aqui, de modo que el espacio para rubricar a mano sigue siendo el mismo -que es requisito del
+     formato y el Paso 10 prohibe recortarlo- y el rol no cuesta ni un pixel de alto al bloque. */
+  .doc-acta .doc-fz-rol {
+    font-size: 6.8pt;
+    margin-bottom: 30px;
+  }
+  .doc-acta .doc-fz-ln {
+    border-top: 0.5pt solid #000;
+    padding-top: 3px;
+    font-size: 8pt;
+    font-weight: 700;
+    text-align: center;
+    min-height: 12px;
+  }
+  .doc-acta .doc-fz-cg {
+    font-size: 7.2pt;
+    text-align: center;
+    margin-top: 1px;
+    min-height: 10px;
+  }
+  .doc-acta .doc-fz-dt {
+    font-size: 7pt;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  /* Casilla de «no aplica» del tercer bloque de firma (decision D1 del Paso 16). Se imprime VACIA
+     para marcarse de puno y letra cuando la recepcion no incluye equipos biomedicos. Es un cuadro
+     de borde delgado y nada mas: sin relleno, sin punteado y sin marca previa, porque una casilla
+     que ya trae algo dentro invita a dejarla como esta y la decision es de quien recibe. El
+     `print-color-adjust` obliga al navegador a imprimir el borde en lugar de descartarlo al
+     ahorrar tinta, que es lo mismo que se hace con el gris del encabezado de las tablas. */
+  .doc-acta .doc-fz-na {
+    font-size: 6.6pt;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    text-align: left;
+  }
+  .doc-acta .doc-casilla-na {
+    flex: 0 0 auto;
+    display: inline-block;
+    width: 3mm;
+    height: 3mm;
+    border: 0.5pt solid #000;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .doc-acta .doc-registro {
+    margin-top: 8px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Pie sin linea separadora (docs/07). */
+  .doc-acta .doc-pie {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 7pt;
+  }
+
+  /* =======================================================================================
+     ACTA DE ENTREGA (M07, Paso 12)
+     Media carta horizontal, 8.5 x 5.5 pulgadas (215.9 x 139.7 mm), reemplaza MDM-FO-15. Ocho columnas de detalle,
+     dos bloques de firma y recuadro de observaciones cuando la solicitud queda parcial. El
+     formato es mas compacto que el acta de recepcion (carta horizontal, diecinueve columnas)
+     y los tamanos de fuente se ajustan a la superficie util de ~200 x 124 mm.
+     ========================================================================================= */
+  /* EL TAMANO SE DECLARA EN PULGADAS Y NO EN MILIMETROS REDONDEADOS, PERO ESO NO ERA LA CAUSA DE LA
+     HOJA EN BLANCO, y la correccion de este comentario forma parte de la leccion.
+     2026-11-20. Paso 15. Esta declaracion decia «216mm 140mm». La media carta es exactamente
+     8.5 x 5.5 pulgadas, es decir 215.9 x 139.7 mm, de modo que los milimetros redondeados declaraban
+     una caja de pagina 0.1 mm mas ancha y 0.3 mm mas alta que el papel. Eso es un defecto por si
+     mismo -una caja que no corresponde al papel descuadra la maquetacion ya verificada- y por eso la
+     correccion se conserva.
+     LO QUE NO ERA: la causa de la segunda hoja completamente en blanco. Se creyo que si durante un
+     dia, porque la explicacion era coherente con todo lo observado. La reimpresion la desmintio: con
+     la medida corregida el acta sale en pagina de 612 x 396 puntos, exactamente media carta, y la
+     hoja en blanco seguia ahi; y la hoja de conteo, en carta vertical y ocupando dos tercios de la
+     primera pagina, tambien la traia.
+     Y ESTE COMENTARIO LLEGO A DECIR QUE LA CAUSA ERAN «LOS DOS CONTEXTOS DE PAGINA», QUE TAMPOCO ERA
+     CIERTO: fue la segunda de las tres explicaciones, y la medicion en PDF la desmintio igual que a
+     la primera. La causa demostrada es la regla de altura de pantalla que llegaba al papel, anulada
+     en la seccion compartida de arriba, donde esta el relato completo de las tres. Se corrige aqui
+     en el Paso 16 porque dejar escrita la explicacion de una teoria falsa es dejar una trampa para
+     quien lo lea despues, que es la misma razon por la que entonces se retiraron sus cuatro pares de
+     selectores. La leccion de metodo es que un diagnostico de impresion se confirma reimprimiendo y
+     contando las paginas del archivo, nunca por coherencia con el sintoma.
+     LA SUPERFICIE UTIL NO SE REDUJO, a proposito, para no alterar la maquetacion ya verificada: el
+     margen baja de 8 a 7.5 mm, de modo que el area imprimible queda en 200.9 x 124.7 mm frente a los
+     200 x 124 mm anteriores. Es ligeramente MAYOR en las dos dimensiones, y por tanto nada de lo que
+     cabia antes puede dejar de caber. */
+  @page entrega {
+    size: 8.5in 5.5in;
+    margin: 7.5mm;
+  }
+  .doc-entrega {
+    page: entrega;
+    font-size: 7.5pt;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+  .doc-entrega * {
+    box-sizing: border-box;
+  }
+
+  .doc-entrega .doc-cab {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .doc-entrega .doc-logo {
+    max-height: 38px;
+    max-width: 100px;
+  }
+  .doc-entrega .doc-titulo {
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .doc-entrega .doc-razon {
+    font-size: 8pt;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .doc-entrega .doc-dato {
+    font-size: 7pt;
+    margin-top: 1px;
+  }
+  .doc-entrega .doc-cab-rt {
+    margin-left: auto;
+    text-align: right;
+    font-size: 7pt;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .doc-entrega .doc-cab-rt b {
+    font-size: 8.5pt;
+  }
+
+  .doc-entrega .doc-meta {
+    font-size: 7pt;
+    margin-bottom: 5px;
+  }
+  .doc-entrega .doc-meta td {
+    border: 0.5pt solid #000 !important;
+    padding: 2px 4px;
+    vertical-align: middle;
+  }
+  /* Sin relleno en las etiquetas, por la misma razon que en el acta de recepcion (ver alli). */
+  .doc-entrega .doc-meta td.l {
+    font-weight: 700;
+    width: 82px;
+  }
+
+  .doc-entrega .doc-detalle {
+    font-size: 7pt;
+    table-layout: fixed;
+    width: 100%;
+  }
+  /* El encabezado NO parte a mitad de palabra, por la misma razon que en el acta de recepcion
+     (cierre de P26, 2026-11-20, Paso 16). Aqui los rotulos caben hoy -medido en el PDF-, de modo
+     que no habia defecto visible; se extiende igual porque la regla es la misma y el defecto es
+     latente: basta que un rotulo crezca o una columna se estreche para que aparezca. El CUERPO
+     conserva `anywhere`, que es donde de verdad hace falta. */
+  .doc-entrega .doc-detalle thead th {
+    font-size: 6.2pt;
+    padding: 2px 3px;
+    text-align: left;
+    overflow-wrap: normal;
+  }
+  .doc-entrega .doc-detalle tbody td {
+    padding: 2px 3px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+  /* La columna de vencimiento no parte su fecha, igual que en el acta de recepcion y en la hoja de
+     conteo. Su ancho del colgroup -un 10 por ciento de la media carta- da de sobra para «30/06/2028»
+     en un solo renglon; medido en el PDF. */
+  .doc-entrega .doc-detalle tbody td.doc-fecha {
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  .doc-entrega .doc-detalle td.n,
+  .doc-entrega .doc-detalle th.n {
+    text-align: right;
+  }
+  .doc-entrega .doc-detalle td.c,
+  .doc-entrega .doc-detalle th.c {
+    text-align: center;
+  }
+  .doc-entrega .doc-detalle thead {
+    display: table-header-group;
+  }
+  .doc-entrega .doc-detalle tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .doc-entrega .doc-obs {
+    border: 0.5pt solid #000;
+    padding: 3px 6px;
+    font-size: 7pt;
+    margin-top: 5px;
+    line-height: 1.4;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .doc-entrega .doc-firmas {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-entrega .doc-fz {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 0.5pt solid #000;
+    padding: 5px;
+    overflow-wrap: anywhere;
+  }
+  .doc-entrega .doc-fz-t {
+    font-size: 6.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .doc-entrega .doc-fz-ln {
+    border-top: 0.5pt solid #000;
+    padding-top: 2px;
+    font-size: 7pt;
+    font-weight: 700;
+    text-align: center;
+    min-height: 10px;
+  }
+  .doc-entrega .doc-fz-cg {
+    font-size: 6.5pt;
+    text-align: center;
+    margin-top: 1px;
+    min-height: 8px;
+  }
+
+  .doc-entrega .doc-nota {
+    font-size: 6.8pt;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .doc-entrega .doc-registro {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .doc-entrega .doc-pie {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 6.5pt;
+  }
+
+  /* =======================================================================================
+     HOJA DE CONTEO DE INVENTARIO FISICO (M10, Paso 15)
+     Carta VERTICAL (docs/07). Es el unico de los cuatro documentos del MVP que se imprime para
+     LLENARSE A MANO, y de ahi sus dos particularidades: las casillas de captura tienen alto
+     suficiente para escribir una cifra con lapiz, y la tabla admite muchas filas -una por lote
+     del almacen- de modo que se pagina en varias hojas repitiendo el encabezado.
+     ========================================================================================= */
+  @page conteo {
+    size: letter portrait;
+    margin: 12mm;
+    /* Numeracion de pagina. El porque del mecanismo esta junto a @page orden. Es el documento que
+       mas hojas ocupa -una fila por lote del almacen- y el que se lleva al estante, de modo que la
+       numeracion es aqui la que mas importa: una hoja suelta sin numero no se puede reinsertar. */
+    @bottom-right {
+      content: 'Página ' counter(page) ' de ' counter(pages);
+      font-family: Inter, sans-serif;
+      font-size: 8pt;
+      color: #000;
+      margin-bottom: 3mm;
+    }
+  }
+  .doc-conteo {
+    page: conteo;
+    font-size: 8.5pt;
+  }
+
+  .doc-conteo .doc-cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .doc-conteo .doc-cab-inst {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .doc-conteo .doc-logo {
+    height: 13mm;
+    width: auto;
+  }
+  .doc-conteo .doc-razon {
+    font-weight: 700;
+    font-size: 10pt;
+  }
+  .doc-conteo .doc-dato {
+    font-size: 8pt;
+  }
+  .doc-conteo .doc-cab-doc {
+    text-align: right;
+  }
+  .doc-conteo .doc-titulo {
+    font-weight: 700;
+    font-size: 11pt;
+    margin-bottom: 2px;
+  }
+
+  /* La nota de uso de la hoja. No es decoracion: explica que la casilla en blanco es para
+     escribir y que el saldo del sistema NO esta impreso a proposito (conteo ciego), de modo que
+     quien recibe la hoja no la tome por incompleta. */
+  .doc-conteo .doc-nota {
+    font-size: 7.5pt;
+    margin: 0 0 6px;
+  }
+
+  /* EL ENCABEZADO SE REPITE EN CADA HOJA. Una hoja de conteo de doscientas referencias ocupa
+     varias paginas, y una pagina de cifras sin rotulos de columna es inservible en el piso: quien
+     cuenta no sabria que columna es el lote y cual la cantidad. La declaracion
+     table-header-group es lo que hace que el navegador repita el thead al paginar. */
+  .doc-conteo .doc-detalle thead {
+    display: table-header-group;
+  }
+  .doc-conteo .doc-detalle tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-conteo .doc-detalle {
+    table-layout: fixed;
+    font-size: 7.5pt;
+  }
+  .doc-conteo .doc-detalle thead th {
+    padding: 3px 4px;
+    /* Los rotulos se parten en varias lineas si no caben. Sin esto, el nowrap del selector
+       desnudo de la hoja de PANTALLA llega intacto al papel y, con table-layout fixed, el rotulo
+       que no cabe se imprime ENCIMA del vecino: es el defecto que dejo ilegible la fila de
+       encabezados del acta de recepcion el 2026-11-02 (restriccion 4 de documentos impresos). La
+       regla general de .para-imprimir thead th ya lo repone; aqui se deja explicito porque esta
+       tabla usa table-layout fixed, que es la condicion que vuelve grave el desborde. */
+    white-space: normal;
+    /* Y NO SE PARTE A MITAD DE PALABRA. 2026-11-20, Paso 16: se extiende aqui el cierre de P26, que
+       se habia aplicado solo al acta de recepcion. El rotulo mas largo de esta tabla es «Cantidad
+       contada» y hoy cabe en dos renglones por frontera de palabra -medido-, de modo que no habia
+       defecto visible; la regla se pone porque el defecto es latente y porque las dos tablas deben
+       comportarse igual. El cuerpo conserva `anywhere`. */
+    overflow-wrap: normal;
+  }
+  .doc-conteo .doc-detalle tbody td {
+    padding: 3px 4px;
+    overflow-wrap: anywhere;
+  }
+  /* DOS COLUMNAS QUE NO SE PARTEN A MITAD DE PALABRA, y la razon es que su contenido no tiene
+     sentido partido. El overflow-wrap: anywhere de la regla anterior hace falta en la columna del
+     producto -una descripcion larga sin espacios tiene que poder partirse o desbordaria- pero en
+     estas dos produjo papel ilegible el 2026-11-20: «Medicamento» salio como «Medicament» y «o», y
+     las fechas como «30/06/20» y «28». La categoria vuelve a partir solo por frontera de palabra,
+     de modo que «Reactivo de diagnóstico» usa sus tres renglones y «Medicamento» no se parte; y la
+     fecha no se parte en absoluto. Las dos columnas se ensancharon en el colgroup del documento al
+     mismo tiempo que se escribio esta regla: sin el ancho suficiente, prohibir la particion solo
+     cambia un defecto por otro peor -el desborde que imprime encima del vecino, restriccion 4 de
+     documentos impresos-. */
+  .doc-conteo .doc-detalle tbody td.doc-cat {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .doc-conteo .doc-detalle tbody td.doc-fecha {
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: nowrap;
+  }
+  .doc-conteo .doc-detalle td.c,
+  .doc-conteo .doc-detalle th.c {
+    text-align: center;
+  }
+  .doc-conteo .doc-cod {
+    font-weight: 700;
+  }
+
+  /* LAS CASILLAS DE CAPTURA. Van vacias y con alto suficiente para escribir a mano una cifra o
+     una observacion breve. El alto se declara en la celda y no con un borde interior, para que la
+     linea de la cuadricula siga siendo la del grosor mas delgado que exige docs/07. */
+  .doc-conteo .doc-casilla {
+    height: 7mm;
+  }
+
+  .doc-conteo .doc-firmas {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-conteo .doc-fz {
+    flex: 1;
+  }
+  .doc-conteo .doc-fz-t {
+    font-weight: 700;
+    font-size: 8pt;
+  }
+  .doc-conteo .doc-fz-ln {
+    border-bottom: 0.5pt solid #000;
+    height: 11mm;
+  }
+  .doc-conteo .doc-fz-cg {
+    font-size: 7pt;
+  }
+
+  .doc-conteo .doc-registro {
+    margin-top: 8px;
+    font-size: 7pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Pie sin linea separadora (docs/07). */
+  .doc-conteo .doc-pie {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 7pt;
+  }
+}
+
+/* En pantalla el documento de impresion permanece oculto: solo existe para el papel. */
+.documento-impresion {
+  display: none;
+}
+
+    </style>
+  </head>
+  <body class="imprimiendo-documento">
+    <div class="documento-impresion"><div class="para-imprimir doc-orden"><style data-numeracion="orden">@media print{@page orden{@bottom-right{content:'OP-2026-000091 · Página ' counter(page) ' de ' counter(pages);}}}</style><header class="doc-cab"><div class="doc-cab-inst"><div><div class="doc-razon">IPS EJEMPLO SALUD</div><div class="doc-dato">NIT 900123456</div><div class="doc-dato">Calle 10 # 20-30 · Ibagué</div><div class="doc-dato">Tel. (608) 2600000 · contacto@ipsejemplo.co</div></div></div><div class="doc-cab-doc"><div class="doc-titulo">ORDEN DE PEDIDO</div><div class="doc-consec">OP-2026-000091</div><div class="doc-dato">Fecha: 16/10/2026</div><div class="doc-dato">Estado: Cerrada</div></div></header><section class="doc-prov"><div class="doc-seccion-tit">Proveedor</div><div class="doc-prov-rejilla"><div><span class="doc-etq">Razón social</span><span class="doc-val">SUMINISTROS HOSPITALARIOS S.A.</span></div><div><span class="doc-etq">Identificación</span><span class="doc-val">NIT 830009988-7</span></div><div><span class="doc-etq">Dirección</span><span class="doc-val">Carrera 50 # 100-15</span></div><div><span class="doc-etq">Ciudad</span><span class="doc-val">Bogotá</span></div><div><span class="doc-etq">Teléfono</span><span class="doc-val">(601) 4440000</span></div><div><span class="doc-etq">Correo</span><span class="doc-val">ventas@suministroshosp.co</span></div></div></section><table class="doc-tabla"><thead><tr><th style="width:28px;text-align:center">#</th><th style="width:110px">Código</th><th>Descripción</th><th style="width:120px">Categoría</th><th style="width:130px">Presentación</th><th style="width:90px;text-align:right">Cantidad solicitada</th></tr></thead><tbody><tr><td style="text-align:center">1</td><td>PR-000101</td><td>Acetaminofén tableta 500 mg</td><td>Medicamento</td><td>Caja por 100 tabletas</td><td style="text-align:right">200</td></tr><tr><td style="text-align:center">2</td><td>PR-000103</td><td>Gasa estéril 10 x 10 cm</td><td>Insumo</td><td>Paquete por 100</td><td style="text-align:right">100</td></tr><tr><td style="text-align:center">3</td><td>PR-000102</td><td>Jeringa desechable 5 mL con aguja 21G</td><td>Dispositivo médico</td><td>N/A</td><td style="text-align:right">200</td></tr></tbody><tfoot><tr><td colSpan="5" style="text-align:right;font-weight:700">Total de unidades solicitadas</td><td style="text-align:right;font-weight:700">500</td></tr></tfoot></table><div class="doc-conjunto-cierre"><section class="doc-cierre"><div class="doc-seccion-tit">Cierre manual de la orden</div><div class="doc-dato">Orden cerrada con 140 unidad(es) pendiente(s) de recibir.</div><div style="margin-top:6px"><span class="doc-etq">Justificación del cierre</span><span class="doc-val" style="font-weight:400">El proveedor informó desabastecimiento nacional del principio activo y la orden se cierra con saldo pendiente para emitir una nueva a otro proveedor aprobado. Soporte documental: OFICIO-2026-DIRECCIONADMINISTRATIVAYFINANCIERA-RADICADO-000000000012345678901234567890-SUMINISTROS-DESABASTECIMIENTO</span></div><div style="margin-top:4px"><span class="doc-etq">Cerrada por</span><span class="doc-val">Natalia Suárez</span></div></section><section class="doc-firma"><div class="doc-firma-linea"></div><div class="doc-dato">Laura Gómez</div><div class="doc-etq">Autoriza el pedido</div></section></div><footer class="doc-pie"><span>IPS EJEMPLO SALUD</span><span>Documento de uso interno · MEDIRIX Soft</span></footer></div></div>
+  </body>
+</html>

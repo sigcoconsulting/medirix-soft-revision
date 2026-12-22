@@ -1,0 +1,61 @@
+{
+  "name": "medirix-soft",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Plataforma web de gestion de inventario para IPS colombianas. MVP.",
+  "scripts": {
+    "dev": "vite",
+    "bd:migrar": "node scripts/bd-migrar.mjs",
+    "bd:semilla": "node scripts/bd-semilla.mjs",
+    "bd:reiniciar": "node scripts/bd-reiniciar.mjs",
+    "bd:aplicar-seguridad": "node scripts/bd-aplicar-seguridad.mjs",
+    "bd:probar-sql": "node scripts/bd-probar-sql.mjs",
+    "bd:usuarios-dev": "node scripts/bd-usuarios-dev.mjs",
+    "bd:demo": "node scripts/bd-demo.mjs",
+    "bd:cargar-exportacion": "node scripts/bd-cargar-exportacion.mjs",
+    "bd:volumen": "node scripts/bd-volumen.mjs",
+    "bd:medir-rendimiento": "node scripts/bd-medir-rendimiento.mjs",
+    "mcp:configurar": "node scripts/configurar-mcp-supabase.mjs",
+    "generar:aplicabilidad": "node scripts/generar-aplicabilidad-sql.mjs",
+    "verificar:aplicabilidad": "node scripts/verificar-aplicabilidad.mjs",
+    "verificar:fuentes": "node scripts/verificar-fuentes-documentos.mjs",
+    "verificar:estilos-impresion": "node scripts/verificar-estilos-impresion.mjs",
+    "verificar:funciones-migraciones": "node scripts/verificar-funciones-migraciones.mjs",
+    "verificar:aviso-bloqueos": "node scripts/verificar-aviso-bloqueos.mjs",
+    "verificar:hoy-institucional": "node scripts/verificar-hoy-institucional.mjs",
+    "verificar:dependencias-migraciones": "node scripts/verificar-dependencias-migraciones.mjs",
+    "probar": "vitest run",
+    "verificar": "tsc -p tsconfig.json --noEmit && prettier --check \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.mjs\" && node scripts/verificar-aplicabilidad.mjs && node scripts/verificar-fuentes-documentos.mjs && node scripts/verificar-estilos-impresion.mjs && node scripts/verificar-tamano-pagina-impresion.mjs && node scripts/inspeccionar-pdf-impresion.mjs --autocontrol && node scripts/verificar-funciones-migraciones.mjs && node scripts/verificar-dependencias-migraciones.mjs && node scripts/verificar-aviso-bloqueos.mjs && node scripts/verificar-hoy-institucional.mjs && vitest run",
+    "construir": "tsc -p tsconfig.json --noEmit && vite build",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "verificar:tamano-pagina": "node scripts/verificar-tamano-pagina-impresion.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@radix-ui/react-tabs": "^1.2.1",
+    "@supabase/supabase-js": "^2.45.4",
+    "@tanstack/react-query": "^5.56.2",
+    "lucide-react": "^0.445.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.9",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "jsdom": "^25.0.1",
+    "pg": "^8.13.0",
+    "postcss": "^8.4.47",
+    "prettier": "^3.3.3",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8",
+    "vitest": "^2.1.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
