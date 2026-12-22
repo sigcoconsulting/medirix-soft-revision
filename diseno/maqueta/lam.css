@@ -1,0 +1,26 @@
+
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-500-normal.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-600-normal.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-700-normal.woff2') format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',Arial,sans-serif;background:#fff;color:#000;width:1680px;padding:44px 52px 40px}
+.lh{margin-bottom:26px}
+.lh .k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#555}
+.lh h1{font-size:30px;font-weight:700;margin-top:6px;letter-spacing:-.3px}
+.lh p{font-size:14px;margin-top:8px;max-width:1050px;line-height:1.55;color:#333}
+.box{border:1px solid #000;padding:14px 16px}
+.box .t{font-size:13px;font-weight:700}
+.box .s{font-size:11.5px;color:#444;margin-top:4px;line-height:1.5}
+.zona{border:1px solid #000;padding:18px}
+.zona>.zt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.g{display:grid;gap:14px}
+.ft{font-size:11px;color:#555;margin-top:28px;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:0.5px solid #000;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#E6E6E6;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;border:1px solid #000;padding:1px 7px;font-size:10.5px;font-weight:600;margin-right:4px}
+.tag.f{background:#000;color:#fff}
+.tag.g{background:#E6E6E6}
+svg text{font-family:'Inter',Arial,sans-serif}
