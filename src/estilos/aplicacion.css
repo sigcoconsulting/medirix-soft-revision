@@ -1,0 +1,1242 @@
+/* MEDIRIX Soft. Clases de componente de la aplicacion.
+   Son la transcripcion a produccion de diseno/maqueta/app.css: las mismas clases
+   (.sidebar, .card, .btn, .chip, .inp...), pero referidas a los tokens unicos del
+   proyecto en src/estilos/tokens.css, no a un segundo juego de variables. De ese modo
+   la pantalla corresponde a la maqueta y, a la vez, la paleta tiene una sola fuente de
+   verdad. No se usa ningun recurso externo ni CDN (CLAUDE.md, numeral 8). */
+
+svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== ESTRUCTURA ===== */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== BARRA LATERAL ===== */
+.sidebar {
+  width: var(--ancho-barra-lateral);
+  min-width: var(--ancho-barra-lateral);
+  background: var(--azul-ejecutivo);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.sb-logo {
+  padding: 18px 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sb-logo img {
+  height: 34px;
+}
+.sb-sec {
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8ea3c4;
+  font-weight: 600;
+  padding: 16px 20px 7px;
+}
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 20px;
+  color: #d5deec;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+.sb-item svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  opacity: 0.85;
+}
+.sb-item:hover {
+  color: #fff;
+}
+.sb-item.on {
+  background: var(--azul-institucional);
+  color: #fff;
+  border-left-color: var(--verde-azulado);
+}
+.sb-item.on svg {
+  opacity: 1;
+}
+.sb-item .badge {
+  margin-left: auto;
+  /* Antes naranja-acento: texto blanco sobre naranja daba 2.6:1, por debajo del minimo de
+     contraste (4.5:1). El azul institucional con texto blanco da 4.76:1 y cumple. El naranja
+     queda reservado para acentos que no sean texto pequeno (docs/06). */
+  background: var(--azul-institucional);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 9px;
+  padding: 1px 7px;
+  min-width: 20px;
+  text-align: center;
+}
+.sb-item.on .badge {
+  background: #fff;
+  color: var(--azul-institucional);
+}
+.sb-foot {
+  margin-top: auto;
+  padding: 14px 20px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  color: #8ea3c4;
+  line-height: 1.5;
+}
+
+/* ===== BARRA SUPERIOR ===== */
+.topbar {
+  height: var(--alto-barra-superior);
+  background: #fff;
+  border-bottom: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 18px;
+}
+.crumb {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+.crumb b {
+  color: var(--texto);
+  font-weight: 600;
+}
+.tb-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.chip-alm {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: #fff;
+  color: var(--texto);
+  font-family: inherit;
+  cursor: pointer;
+}
+.chip-alm:disabled {
+  cursor: default;
+}
+.chip-alm svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--azul-institucional);
+}
+.selector-almacen {
+  position: relative;
+}
+.selector-almacen-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(23, 43, 77, 0.15);
+  list-style: none;
+  padding: 4px;
+  z-index: 40;
+  white-space: nowrap;
+}
+.selector-almacen-menu button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  color: var(--texto);
+  cursor: pointer;
+  font-family: inherit;
+}
+.selector-almacen-menu button:hover {
+  background: var(--fondo);
+}
+.selector-almacen-menu [aria-selected='true'] button {
+  color: var(--azul-institucional);
+  font-weight: 600;
+}
+.reloj {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  text-align: right;
+  line-height: 1.35;
+}
+.reloj b {
+  display: block;
+  color: var(--texto);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--azul-institucional);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+.user-mini {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.user-mini b {
+  display: block;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.user-mini span {
+  color: var(--texto-secundario);
+}
+.btn-salir {
+  background: none;
+  border: none;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 6px;
+}
+.btn-salir:hover {
+  color: var(--error);
+  background: var(--fondo);
+}
+
+/* ===== CONTENIDO ===== */
+.content {
+  padding: 22px 24px 34px;
+  flex: 1;
+}
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  gap: 16px;
+}
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.page-head p {
+  font-size: 13px;
+  color: var(--texto-secundario);
+  margin-top: 4px;
+  max-width: 720px;
+}
+.page-act {
+  margin-left: auto;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+/* ===== BOTONES ===== */
+.btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.btn-pri {
+  background: var(--azul-institucional);
+  color: #fff;
+}
+.btn-sec {
+  background: #fff;
+  color: var(--gris-grafito);
+  border-color: var(--borde-fuerte);
+}
+.btn-danger {
+  background: #fff;
+  color: var(--error);
+  border-color: #e8b6b2;
+}
+.btn-dark {
+  background: var(--azul-ejecutivo);
+  color: #fff;
+}
+.btn-sm {
+  height: 31px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--azul-institucional);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ===== TARJETA ===== */
+.card {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  margin-bottom: 18px;
+}
+.card-h {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-h > svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--gris-grafito);
+}
+.card-h h2 {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.card-h .sub {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  font-weight: 400;
+}
+.card-h .r {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.card-b {
+  padding: 18px;
+}
+.card-b.tight {
+  padding: 0;
+}
+
+/* ===== TABLA ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  background: var(--gris-grafito);
+  color: #fff;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 9px 10px;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+thead th:last-child {
+  border-right: none;
+}
+tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: middle;
+}
+tbody tr:last-child td {
+  border-bottom: none;
+}
+td.ctr,
+th.ctr {
+  text-align: center;
+}
+/* Columna de cantidad. Las cifras tabulares del selector `table` dan a los digitos el mismo ancho,
+   pero eso solo alinea de verdad si la columna va a la derecha: centrada, 1, 6 y 12 quedan
+   desplazados entre si y el ojo no puede comparar la columna de un vistazo. Es la clase que la
+   maqueta ya usa para las columnas numericas. */
+td.num,
+th.num {
+  text-align: right;
+}
+.t-strong {
+  font-weight: 600;
+}
+.t-sec {
+  color: var(--texto-secundario);
+  font-size: 11.5px;
+}
+.t-mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.1px;
+}
+/* Cantidades de entrada y de salida del kardex. El color acompana al sentido del movimiento pero
+   no lo comunica por si solo: la columna en la que cae la cifra ya lo dice, y el archivo exportado
+   lo escribe en texto (docs/06, R17). */
+.t-entrada {
+  color: var(--exito);
+  font-weight: 600;
+}
+.t-salida {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* ===== CHIPS / ESTADOS ===== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  border: 1px solid;
+}
+.chip svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.2;
+}
+.c-verde {
+  color: var(--exito);
+  background: #eaf3ea;
+  border-color: #c2dcc3;
+}
+.c-amar {
+  color: var(--advertencia);
+  background: #fbf2e3;
+  border-color: #ebd6ae;
+}
+.c-rojo {
+  color: var(--error);
+  background: #faebea;
+  border-color: #e8c2bf;
+}
+.c-negro {
+  color: var(--semaforo-negro);
+  background: #e7e9ec;
+  border-color: #c3c9d1;
+}
+.c-info {
+  color: var(--azul-institucional);
+  background: #e8f1f6;
+  border-color: #bedae7;
+}
+.c-gris {
+  color: var(--gris-grafito);
+  background: #eef1f5;
+  border-color: #d4dae3;
+}
+/* Chip de vencimiento con sus dias restantes al lado (numeral 21). */
+.venc {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.venc-dias {
+  font-size: 11px;
+  color: var(--texto-secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== SECCIONES DENTRO DE UNA TARJETA =====
+   Transcritas de la maqueta (diseno/maqueta/app.css). Dividen un formulario largo en bloques
+   rotulados sin abrir una tarjeta nueva por bloque: la linea tenue separa y el rotulo en
+   versalitas nombra lo que sigue. Las usa la captura del acta de recepcion, donde un mismo
+   formulario reune datos del documento, del proveedor y del destino del ingreso. El rotulo
+   repite la tipografia de las etiquetas de campo (.f label) para que no compita con ellas. */
+.sep {
+  height: 1px;
+  background: var(--borde);
+  margin: 16px 0;
+}
+.mini-t {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gris-grafito);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+/* ===== FORMULARIO ===== */
+.grid {
+  display: grid;
+  gap: 14px;
+}
+.g2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+/* Rejilla de cinco columnas de la cabecera de la toma de inventario, calcada de la maqueta
+   13_toma_inventario.html (almacen, inicio, responsable, referencias por contar, avance). Por
+   debajo de 1100px baja a dos columnas: cinco cifras en fila no caben en una pantalla de
+   portatil sin encogerlas hasta ser ilegibles. */
+.g5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+/* Rejilla de cuatro columnas. La usa la fila de indicadores clave del tablero cuando el usuario no
+   tiene la facultad de crear ordenes de pedido y por lo tanto no recibe la tarjeta de bajo stock
+   minimo (migracion 0046): con cuatro tarjetas en una rejilla de cinco columnas quedaria un hueco
+   al final, que se lee como una tarjeta que no cargo. Mismo corte de dos columnas por debajo de
+   1100px, por la misma razon que .g5. */
+.g4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 1100px) {
+  .g5,
+  .g4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== CIFRAS DE DIFERENCIA (toma de inventario, M10) =====
+   El color de la cifra ACOMPANA al estado, nunca lo comunica solo: la columna de clasificacion
+   lleva la palabra al lado ("Faltante, genera ajuste"), de modo que la informacion no depende de
+   la percepcion del color (regla R17 y numeral 21). Los tonos son los de la escala de
+   semaforizacion que ya usa el sistema, no colores nuevos. */
+.dif-rojo {
+  color: var(--error);
+}
+.dif-amarillo {
+  color: var(--advertencia);
+}
+.dif-gris {
+  color: var(--texto-secundario);
+}
+
+/* Lista dentro de un aviso en bloque: los documentos que entraron durante la toma, o los motivos
+   por los que todavia no se puede grabar. Se mantiene como lista y no como parrafo porque son
+   elementos enumerables y el operario los va resolviendo de uno en uno. */
+/* Cuerpo de aviso que lleva contenido de bloque (una lista). Hereda el mismo tamano y color que
+   el parrafo del aviso, de modo que un aviso con lista y uno con texto se leen igual. */
+.alert-cuerpo {
+  font-size: 12.5px;
+}
+
+.lista-avisos {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.lista-avisos li {
+  margin-bottom: 4px;
+}
+
+/* Tabla de dos columnas del resumen de diferencias: rotulo a la izquierda, cifra a la derecha. No
+   lleva encabezado porque no es una tabla de datos sino un bloque de cifras rotuladas. */
+.tabla-resumen {
+  width: 100%;
+  font-size: 12.5px;
+}
+.tabla-resumen td {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.tabla-resumen tr:last-child td {
+  border-bottom: none;
+}
+.f label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gris-grafito);
+  margin-bottom: 5px;
+}
+/* EL CONTROL SE ESTILA POR SI MISMO, NO POR SU CONTENEDOR. Estas reglas describian antes el
+   control como descendiente del campo (.f .inp), y por eso NO alcanzaban a los controles que viven
+   dentro de una celda de tabla: los selectores de producto y lote y los campos de cantidad de las
+   pantallas de captura de recepcion, salidas y traslados se dibujaban con el estilo por omision del
+   navegador, sin alto, sin borde institucional y sin anillo de foco. Se detecto en el Paso 13, en la
+   auditoria de interfaz, y alcanzaba a cinco pantallas. El rotulo y la pista (.f label, .f .hint) si
+   siguen colgando del campo, porque son partes del campo y no del control. */
+.inp {
+  height: 38px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 5px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 11px;
+  font-size: 13.5px;
+  width: 100%;
+  color: var(--texto);
+  font-family: inherit;
+}
+.inp::placeholder {
+  color: #9aa3b0;
+}
+.inp.ro {
+  background: #f1f4f7;
+  color: var(--texto-secundario);
+  border-color: var(--borde);
+}
+.inp:focus {
+  outline: none;
+  border-color: var(--azul-institucional);
+  box-shadow: 0 0 0 3px rgba(36, 123, 160, 0.15);
+}
+.inp.err {
+  border-color: var(--error);
+  background: #fef7f6;
+}
+.f .hint {
+  font-size: 11px;
+  color: var(--texto-secundario);
+  margin-top: 4px;
+}
+.f .hint.err {
+  color: var(--error);
+}
+/* Campo que no aplica a la categoria: la matriz de aplicabilidad lo deshabilita y lo rotula
+   NO APLICA en gris, sin posibilidad de captura (docs/04). No es un campo vacio por descuido;
+   es un campo que esta categoria no admite. */
+.inp.na {
+  background: #eef1f5;
+  border-color: var(--borde);
+  color: var(--texto-deshabilitado);
+  font-style: italic;
+  cursor: not-allowed;
+}
+/* Textarea de texto largo: hereda el control pero crece en altura. */
+textarea.inp {
+  height: auto;
+  min-height: 84px;
+  padding: 9px 11px;
+  line-height: 1.45;
+  resize: vertical;
+}
+/* Marca de campo obligatorio junto a la etiqueta. Es un apoyo visual: la obligatoriedad real
+   la imponen la base (NOT NULL, validar_aplicabilidad) y la validacion del formulario. */
+.f label .req {
+  color: var(--error);
+  margin-left: 2px;
+  font-weight: 700;
+}
+/* Contador de caracteres del texto largo, alineado a la derecha bajo el control. */
+.f .cuenta {
+  font-size: 11px;
+  color: var(--texto-secundario);
+  margin-top: 4px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.f .cuenta.exceso {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* ===== ALERTA ===== */
+.alert {
+  border-radius: 6px;
+  padding: 12px 15px;
+  display: flex;
+  gap: 11px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  border: 1px solid;
+  align-items: flex-start;
+}
+.alert svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-top: 1px;
+}
+.alert b {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-size: 13px;
+}
+.alert p {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.a-err {
+  background: #faebea;
+  border-color: #e8c2bf;
+  color: #8e2a22;
+}
+.a-inf {
+  background: #e8f1f6;
+  border-color: #bedae7;
+  color: #17566f;
+}
+.a-ok {
+  background: #eaf3ea;
+  border-color: #c2dcc3;
+  color: #245c27;
+}
+.a-warn {
+  background: #fbf2e3;
+  border-color: #ebd6ae;
+  color: #7a4b08;
+}
+
+/* ===== MODAL ===== */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 43, 77, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.modal {
+  background: #fff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 10px 40px rgba(23, 43, 77, 0.25);
+}
+/* El dialogo accesible (@radix-ui/react-dialog) dibuja el fondo y el contenido como hermanos en
+   un portal, no uno dentro del otro. Esta clase centra el contenido en la ventana; el fondo
+   .modal-fondo queda como la capa oscurecida detras. La apariencia sigue siendo la de la
+   maqueta: la libreria solo aporta el comportamiento (foco atrapado, Escape, aria). */
+.modal-centrado {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  z-index: 51;
+}
+.modal-h {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.modal-h h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-b {
+  padding: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--texto);
+}
+.modal-b ol {
+  margin: 12px 0 0 18px;
+}
+.modal-b li {
+  margin-bottom: 8px;
+}
+.modal-f {
+  padding: 14px 20px;
+  border-top: 1px solid var(--borde);
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+/* ===== PANTALLA DE INGRESO (01_login) ===== */
+.lg {
+  display: flex;
+  min-height: 100vh;
+  background: var(--azul-ejecutivo);
+}
+.lg-left {
+  flex: 1;
+  padding: 64px 70px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.lg-left img.lo {
+  height: 52px;
+  align-self: flex-start;
+}
+.lg-left .cl {
+  margin-top: auto;
+  max-width: 560px;
+}
+.lg-left h2 {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+}
+.lg-left p {
+  font-size: 16px;
+  color: #afc1da;
+  margin-top: 16px;
+  line-height: 1.55;
+}
+.feat {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+.feat div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: #c9d6e8;
+  font-weight: 500;
+}
+.feat svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--verde-azulado);
+}
+.lg-left .foot {
+  margin-top: auto;
+  font-size: 12px;
+  color: #7d92b4;
+  padding-top: 48px;
+}
+.deco {
+  position: absolute;
+  right: -120px;
+  top: 120px;
+  width: 520px;
+  height: 520px;
+  opacity: 0.07;
+}
+.deco img {
+  width: 100%;
+  filter: brightness(0) invert(1);
+}
+.lg-right {
+  width: 470px;
+  background: #fff;
+  padding: 0 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lg-right h1 {
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.lg-right .s {
+  font-size: 13.5px;
+  color: var(--texto-secundario);
+  margin-bottom: 28px;
+}
+.lg-right .f {
+  margin-bottom: 16px;
+}
+.lg-right .inp {
+  height: 44px;
+}
+.row-rec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 18px;
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+.row-rec .rec {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.row-rec input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--azul-institucional);
+  cursor: pointer;
+}
+/* Casilla editable de la matriz de permisos: solo la ve y la usa el superadministrador. */
+.chk-permiso {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--azul-institucional);
+  cursor: pointer;
+}
+.chk-permiso:disabled {
+  cursor: progress;
+  opacity: 0.5;
+}
+.btn-full {
+  width: 100%;
+  height: 46px;
+  justify-content: center;
+  font-size: 14.5px;
+}
+.srv {
+  margin-top: 26px;
+  border-top: 1px solid var(--borde);
+  padding-top: 16px;
+  font-size: 11.5px;
+  color: var(--texto-secundario);
+  line-height: 1.7;
+}
+.srv b {
+  color: var(--texto);
+  font-weight: 600;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  background: var(--exito);
+}
+.dot.malo {
+  background: var(--error);
+}
+
+/* ===== BLOQUEO POR INACTIVIDAD ===== */
+.bloqueo {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 43, 77, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+.bloqueo .caja {
+  max-width: 420px;
+}
+.bloqueo svg {
+  width: 44px;
+  height: 44px;
+  stroke: var(--verde-azulado);
+  margin-bottom: 16px;
+}
+.bloqueo h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.bloqueo p {
+  color: #afc1da;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* ===== ESTADOS DE PANTALLA ===== */
+.centro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  gap: 10px;
+}
+.placeholder {
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: 7px;
+  padding: 40px;
+  text-align: center;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  background: var(--superficie-apoyo);
+}
+
+/* ===== TABLA CON ENCABEZADO FIJO =====
+   Envoltura con desplazamiento vertical propio; el encabezado permanece visible al recorrer
+   muchas filas. Se usa solo cuando la tabla puede ser larga; las cortas no la necesitan. */
+.tabla-scroll {
+  max-height: var(--alto-tabla, 420px);
+  overflow: auto;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+}
+.tabla-scroll table {
+  border-radius: 0;
+}
+.tabla-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* ===== PESTANAS (Radix Tabs) =====
+   Comportamiento accesible (teclado, foco, aria) lo aporta @radix-ui/react-tabs; la apariencia
+   es 100% propia, con los tokens del proyecto. Ningun estilo de la libreria se usa. */
+.pestanas-lista {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--borde);
+}
+.pestana {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.pestana:hover {
+  color: var(--texto);
+}
+.pestana[data-state='active'] {
+  color: var(--azul-institucional);
+  border-bottom-color: var(--azul-institucional);
+  font-weight: 600;
+}
+.pestana:focus-visible {
+  outline: 2px solid var(--azul-institucional);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.pestana-panel {
+  padding-top: 16px;
+}
+.pestana-panel:focus-visible {
+  outline: none;
+}
+
+/* ===== PASOS (indicador de avance) =====
+   Secuencia de pasos de un flujo (por ejemplo recepcion: factura, lineas, confirmacion). Marca
+   el paso hecho, el actual y los pendientes. No es interactivo por si mismo. */
+.pasos {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.paso {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+}
+.paso-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: #fff;
+  border: 1.5px solid var(--borde-fuerte);
+  color: var(--texto-secundario);
+  flex: none;
+}
+.paso.actual .paso-num {
+  background: var(--azul-institucional);
+  border-color: var(--azul-institucional);
+  color: #fff;
+}
+.paso.actual {
+  color: var(--texto);
+  font-weight: 600;
+}
+.paso.hecho .paso-num {
+  background: var(--exito);
+  border-color: var(--exito);
+  color: #fff;
+}
+.paso.hecho {
+  color: var(--texto);
+}
+.paso-linea {
+  height: 1.5px;
+  width: 36px;
+  background: var(--borde-fuerte);
+  margin: 0 8px;
+  flex: none;
+}
+.paso-linea.hecho {
+  background: var(--exito);
+}
+
+/* ===== INDICADOR CLAVE (KPI del tablero) ===== */
+.kpi {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  padding: 16px 18px;
+}
+.kpi-rotulo {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.kpi-rotulo svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--azul-institucional);
+}
+.kpi-valor {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-pie {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  margin-top: 4px;
+}
+.kpi-valor.ok {
+  color: var(--exito);
+}
+.kpi-valor.alerta {
+  color: var(--advertencia);
+}
+.kpi-valor.critico {
+  color: var(--error);
+}
+.kpi-valor.vencido {
+  color: var(--semaforo-negro);
+}
+
+/* ===== BARRA DE PROPORCION ===== */
+.proporcion {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.proporcion-pista {
+  height: 8px;
+  border-radius: 5px;
+  background: #eef1f5;
+  overflow: hidden;
+}
+.proporcion-relleno {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--azul-institucional);
+}
+.proporcion-relleno.ok {
+  background: var(--exito);
+}
+.proporcion-relleno.alerta {
+  background: var(--advertencia);
+}
+.proporcion-relleno.critico {
+  background: var(--error);
+}
+.proporcion-texto {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--texto-secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== CATALOGO (solo desarrollo) =====
+   Pagina interna que muestra cada componente en todos sus estados. No se publica en produccion
+   (la ruta se carga solo cuando import.meta.env.DEV es verdadero). */
+.catalogo-sec {
+  margin-bottom: 30px;
+}
+.catalogo-muestra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  background: var(--superficie-apoyo);
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+}
+.catalogo-nota {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  margin: 4px 0 10px;
+  max-width: 760px;
+}
+.catalogo-iconos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.catalogo-icono {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.catalogo-icono svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--gris-grafito);
+}

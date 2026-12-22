@@ -1,0 +1,72 @@
+/* MEDIRIX Soft. Tokens del sistema de diseno.
+   Los valores de este archivo provienen del manual de identidad aprobado.
+   No se modifican ni se aproximan: se copian tal cual al proyecto. */
+
+:root {
+  /* Paleta de marca */
+  --azul-ejecutivo: #172B4D;
+  --azul-institucional: #247BA0;
+  --verde-azulado: #36A6A0;
+  --gris-grafito: #454F5B;
+  --gris-claro: #F4F6F8;
+  --verde-suave: #E9F3DB;
+  --blanco: #FFFFFF;
+  --naranja-acento: #E2711D;
+
+  /* Paleta semantica de estados */
+  --exito: #2E7D32;
+  --advertencia: #B26A00;
+  --error: #C0362C;
+  --informacion: #247BA0;
+
+  /* Semaforizacion de vencimientos */
+  --semaforo-verde: #2E7D32;
+  --semaforo-amarillo: #B26A00;
+  --semaforo-rojo: #C0362C;
+  --semaforo-negro: #2B3138;
+
+  /* Superficies y bordes */
+  --superficie: #FFFFFF;
+  --superficie-apoyo: #FAFBFC;
+  --fondo: #F4F6F8;
+  --borde: #DCE1E8;
+  --borde-fuerte: #C3CBD6;
+
+  /* Texto */
+  --texto: #1F2733;
+  --texto-secundario: #5B6676;
+  --texto-deshabilitado: #97A0AE;
+
+  /* Tipografia */
+  --fuente: 'Inter', 'IBM Plex Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --tam-titulo-1: 40px;
+  --tam-titulo-2: 30px;
+  --tam-titulo-3: 24px;
+  --tam-cuerpo: 18px;
+  --tam-cuerpo-denso: 14px;
+  --tam-etiqueta: 14px;
+  --tam-micro: 11.5px;
+  --interlineado: 1.3;
+  --peso-regular: 400;
+  --peso-medio: 500;
+  --peso-semi: 600;
+  --peso-negrita: 700;
+
+  /* Geometria */
+  --radio: 7px;
+  --radio-control: 5px;
+  --alto-control: 38px;
+  --ancho-barra-lateral: 250px;
+  --alto-barra-superior: 62px;
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 14px;
+  --espacio-4: 18px;
+  --espacio-5: 24px;
+}
+
+/* Reglas que no son opcionales */
+table { border-collapse: collapse; }
+thead th { background: var(--gris-grafito); color: var(--blanco); }
+tbody tr { background: transparent; }  /* sin relleno alterno de filas */
+.cifra { font-variant-numeric: tabular-nums; text-align: right; }

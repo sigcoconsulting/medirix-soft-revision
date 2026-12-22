@@ -1,0 +1,40 @@
+/* Fuente Inter empaquetada localmente. No se carga desde ningun CDN ni Google Fonts:
+   la aplicacion no depende de ningun servicio externo distinto de la base de datos.
+
+   POR QUE font-display: swap Y NO block. 2026-11-02. Las cuatro caras estaban declaradas con
+   font-display: block, cuyo periodo de bloqueo pinta el texto de forma INVISIBLE mientras la
+   fuente llega. Eso mando al papel un acta de recepcion sin una sola palabra en negrita: los
+   documentos se componen ocultos y el navegador no pide sus fuentes hasta el instante de
+   imprimir, cuando ya no hay tiempo de descargarlas. Con swap, una cara que no haya llegado se
+   sustituye por la siguiente familia disponible y el papel conserva el texto. Perder fidelidad
+   tipografica es recuperable; perder palabras no lo es. La otra mitad de la correccion vive en
+   src/documentos/esperarFuentes.ts, que pide las caras antes de abrir el dialogo de impresion. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,222 @@
+{
+  "_nota": "Fuente unica de la matriz de aplicabilidad de docs/04_matriz_aplicabilidad.md. Es el UNICO lugar donde se declara, a mano, que campo aplica a que categoria y que mecanismo impone su obligatoriedad. De aqui se derivan dos artefactos: la logica de dominio del front (src/dominio/aplicabilidad.ts, que importa este archivo) y la funcion SQL public.validar_aplicabilidad (supabase/funciones/0003_validar_aplicabilidad.sql, que se GENERA con `npm run generar:aplicabilidad`). NO editar esa funcion SQL a mano: el verificador `npm run verificar:aplicabilidad` falla si el SQL comiteado no coincide con lo que este JSON genera. Cada campo declara su mecanismo de obligatoriedad y si ese mecanismo ya esta vigente en la base (vigente=false => queda anotado como pendiente en docs/13).",
+  "_mecanismos": {
+    "validar_aplicabilidad": "La funcion public.validar_aplicabilidad y la restriccion chk_producto_aplicabilidad de la tabla producto imponen que el campo este presente cuando la categoria lo exige y ausente cuando no aplica.",
+    "no_nulo": "Una restriccion NOT NULL en la tabla producto garantiza la presencia del campo. Es universal: no depende de la categoria.",
+    "clave_foranea": "Una clave foranea impone existencia (y, cuando es compuesta, el tipo) del valor referenciado.",
+    "regla_lote": "La obligatoriedad se impone al crear el lote en la recepcion (regla de lote y de vencimiento). No es un campo del maestro de producto.",
+    "tabla_aparte": "El dato vive en una tabla uno-a-muchos aparte; su obligatoriedad la impone una funcion de negocio al crear el producto o al recibir.",
+    "ninguno": "Ningun mecanismo de la base lo impone todavia."
+  },
+  "categorias": ["medicamento", "dispositivo_medico", "reactivo_diagnostico", "insumo"],
+  "campos": [
+    {
+      "id": "descripcion",
+      "etiqueta": "Descripción",
+      "mecanismo": "no_nulo",
+      "vigente": true,
+      "detalle": "Columna producto.descripcion con restriccion NOT NULL (migracion 0005). Obligatoria en las cuatro categorias.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "obligatorio",
+        "insumo": "obligatorio"
+      }
+    },
+    {
+      "id": "fabricante",
+      "etiqueta": "Fabricante o laboratorio",
+      "mecanismo": "no_nulo",
+      "vigente": true,
+      "detalle": "Columna producto.fabricante con restriccion NOT NULL (migracion 0005). Obligatoria en las cuatro categorias.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "obligatorio",
+        "insumo": "obligatorio"
+      }
+    },
+    {
+      "id": "condicion_conservacion",
+      "etiqueta": "Condición de conservación",
+      "mecanismo": "no_nulo",
+      "vigente": true,
+      "detalle": "Columna producto.condicion_conservacion con restriccion NOT NULL (migracion 0005). Unico resto del descartado modulo de cadena de frio: atributo informativo obligatorio en las cuatro categorias.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "obligatorio",
+        "insumo": "obligatorio"
+      }
+    },
+    {
+      "id": "presentacion_comercial_id",
+      "etiqueta": "Presentación comercial",
+      "mecanismo": "no_nulo",
+      "vigente": true,
+      "detalle": "Columna producto.presentacion_comercial_id con NOT NULL (migracion 0005); su tipo lo impone ademas la clave foranea compuesta fk_producto_presentacion_comercial (migracion 0012), que obliga a referenciar una unidad de tipo comercial. Obligatoria en las cuatro categorias.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "obligatorio",
+        "insumo": "obligatorio"
+      }
+    },
+    {
+      "id": "principio_activo",
+      "etiqueta": "Principio activo",
+      "mecanismo": "validar_aplicabilidad",
+      "vigente": true,
+      "detalle": "Columna producto.principio_activo. Condicionada por categoria; la impone validar_aplicabilidad y la restriccion chk_producto_aplicabilidad.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "no_aplica",
+        "reactivo_diagnostico": "no_aplica",
+        "insumo": "no_aplica"
+      }
+    },
+    {
+      "id": "forma_farmaceutica",
+      "etiqueta": "Forma farmacéutica",
+      "mecanismo": "validar_aplicabilidad",
+      "vigente": true,
+      "detalle": "Columna producto.forma_farmaceutica. Condicionada por categoria; la impone validar_aplicabilidad y la restriccion chk_producto_aplicabilidad.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "no_aplica",
+        "reactivo_diagnostico": "no_aplica",
+        "insumo": "no_aplica"
+      }
+    },
+    {
+      "id": "concentracion",
+      "etiqueta": "Concentración",
+      "mecanismo": "validar_aplicabilidad",
+      "vigente": true,
+      "detalle": "Columna producto.concentracion. Condicionada por categoria; la impone validar_aplicabilidad y la restriccion chk_producto_aplicabilidad.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "no_aplica",
+        "reactivo_diagnostico": "no_aplica",
+        "insumo": "no_aplica"
+      }
+    },
+    {
+      "id": "marca",
+      "etiqueta": "Marca",
+      "mecanismo": "validar_aplicabilidad",
+      "vigente": true,
+      "detalle": "Columna producto.marca. Condicionada por categoria; la impone validar_aplicabilidad y la restriccion chk_producto_aplicabilidad.",
+      "aplicabilidad": {
+        "medicamento": "no_aplica",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "obligatorio",
+        "insumo": "obligatorio"
+      }
+    },
+    {
+      "id": "serie",
+      "etiqueta": "Serie",
+      "mecanismo": "validar_aplicabilidad",
+      "vigente": true,
+      "detalle": "Columna producto.serie. Opcional para dispositivo medico (obligatoria solo cuando el dispositivo tiene numero de serie rastreable, decision que toma quien crea el producto); no aplica a las demas categorias. Por ser opcional no figura ni en obligatorios ni en no_aplica para dispositivo.",
+      "aplicabilidad": {
+        "medicamento": "no_aplica",
+        "dispositivo_medico": "opcional",
+        "reactivo_diagnostico": "no_aplica",
+        "insumo": "no_aplica"
+      }
+    },
+    {
+      "id": "clase_riesgo",
+      "etiqueta": "Clasificación de riesgo (dispositivo)",
+      "mecanismo": "validar_aplicabilidad",
+      "vigente": true,
+      "detalle": "Columna producto.clase_riesgo (enum I, IIa, IIb, III). Solo obligatoria para dispositivo medico. La escala del dispositivo es distinta de la del reactivo, por eso son dos campos separados (migracion 0011).",
+      "aplicabilidad": {
+        "medicamento": "no_aplica",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "no_aplica",
+        "insumo": "no_aplica"
+      }
+    },
+    {
+      "id": "clase_riesgo_reactivo",
+      "etiqueta": "Clasificación de riesgo (reactivo)",
+      "mecanismo": "validar_aplicabilidad",
+      "vigente": true,
+      "detalle": "Columna producto.clase_riesgo_reactivo. Solo obligatoria para reactivo de diagnostico. Su escala real esta pendiente de definicion por el propietario (asunto P1 de docs/13); hoy usa un valor provisional.",
+      "aplicabilidad": {
+        "medicamento": "no_aplica",
+        "dispositivo_medico": "no_aplica",
+        "reactivo_diagnostico": "obligatorio",
+        "insumo": "no_aplica"
+      }
+    },
+    {
+      "id": "vida_util",
+      "etiqueta": "Vida útil",
+      "mecanismo": "validar_aplicabilidad",
+      "vigente": true,
+      "detalle": "Columna producto.vida_util. Obligatoria para dispositivo medico e insumo; no aplica a medicamento ni reactivo.",
+      "aplicabilidad": {
+        "medicamento": "no_aplica",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "no_aplica",
+        "insumo": "obligatorio"
+      }
+    },
+    {
+      "id": "unidad_medida_normativa_id",
+      "etiqueta": "Unidad de medida normativa",
+      "mecanismo": "validar_aplicabilidad",
+      "vigente": true,
+      "detalle": "Columna producto.unidad_medida_normativa_id, dato informativo (mililitro, miligramo) que exige el Estandar de Medicamentos. Obligatoria para medicamento e insumo. No es la unidad base del conteo (esa es universal y no figura en esta matriz). Cuando viene con valor, la clave foranea compuesta fk_producto_unidad_normativa (migracion 0012) impone que sea de tipo normativa.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "no_aplica",
+        "reactivo_diagnostico": "no_aplica",
+        "insumo": "obligatorio"
+      }
+    },
+    {
+      "id": "lote",
+      "etiqueta": "Lote",
+      "mecanismo": "regla_lote",
+      "vigente": true,
+      "detalle": "No es un campo del maestro de producto, sino del lote que nace en la recepcion. Su obligatoriedad la impone la funcion registrar_recepcion (supabase/funciones/0006, modulo M05, Paso 10): una linea sin lote es rechazada con el codigo MDR01 en las cuatro categorias. Al ser mecanismo regla_lote no interviene en la funcion SQL generada validar_aplicabilidad, que solo toma los campos del maestro de producto.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "obligatorio",
+        "insumo": "obligatorio"
+      }
+    },
+    {
+      "id": "fecha_vencimiento",
+      "etiqueta": "Fecha de vencimiento",
+      "mecanismo": "regla_lote",
+      "vigente": true,
+      "detalle": "Dato del lote, no del maestro de producto. Su obligatoriedad la impone la funcion registrar_recepcion (supabase/funciones/0006, modulo M05, Paso 10): la exige en medicamento, dispositivo medico y reactivo, y la RECHAZA en insumo, donde la matriz la declara no aplicable; ambos casos se rechazan con el codigo MDR01. La regla de bloqueo por vencimiento (regla innegociable 3) vive aparte, en la seleccion de lote del despacho. Al ser mecanismo regla_lote no interviene en la funcion SQL generada validar_aplicabilidad.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "obligatorio",
+        "insumo": "no_aplica"
+      }
+    },
+    {
+      "id": "registro_sanitario",
+      "etiqueta": "Registro sanitario INVIMA",
+      "mecanismo": "tabla_aparte",
+      "vigente": true,
+      "detalle": "Vive en una tabla uno-a-muchos aparte (un producto puede amparar varios registros a la vez). Dos funciones imponen su obligatoriedad, en dos momentos distintos: crear_producto (supabase/funciones/0004, modulo M03, Paso 8) exige al menos un registro para medicamento, dispositivo medico y reactivo de diagnostico al dar de alta el producto; registrar_recepcion (supabase/funciones/0006, modulo M05, Paso 10) exige, con el mismo reparto por categoria, que cada lote recibido declare CUAL de esos registros lo ampara, y que ese registro pertenezca al producto de la linea. Para insumo es opcional en ambas. Un amparo no vigente no bloquea la recepcion: queda constanciado en la bitacora y advertido en pantalla, a la espera de que el propietario defina el tratamiento normativo (pendiente en docs/13). Al ser mecanismo tabla_aparte no interviene en la funcion SQL generada validar_aplicabilidad.",
+      "aplicabilidad": {
+        "medicamento": "obligatorio",
+        "dispositivo_medico": "obligatorio",
+        "reactivo_diagnostico": "obligatorio",
+        "insumo": "opcional"
+      }
+    }
+  ]
+}

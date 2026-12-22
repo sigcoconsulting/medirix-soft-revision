@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    font-family: var(--fuente);
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: var(--tam-cuerpo-denso);
+    line-height: var(--interlineado);
+    -webkit-font-smoothing: antialiased;
+  }
+  .cifra {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
